@@ -1,0 +1,25 @@
+.sw-cms-el-config-bow-headline {
+    .sw-tabs {
+        margin-bottom: 16px;
+    }
+
+    .sw-card {
+        margin-bottom: 0;
+    }
+
+    .sw-alert {
+        margin: 0;
+    }
+
+    // Color picker spacing
+    .sw-colorpicker {
+        margin-bottom: 16px;
+    }
+
+    // Better spacing for form fields
+    .sw-field,
+    .sw-single-select,
+    .sw-switch-field {
+        margin-bottom: 16px;
+    }
+}

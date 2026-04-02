@@ -1,0 +1,344 @@
+{% block element_bow_headline %}
+    {# BOW Headline - Umfassendes Headline Element #}
+    
+    {# === Get Config === #}
+    {% set config = element.config %}
+    
+    {# === Badge Settings === #}
+    {% set badgeEnabled = config.badgeEnabled.value|default(false) %}
+    {% set badgeText = config.badgeText.value|default('') %}
+    {% set badgeIcon = config.badgeIcon.value|default('') %}
+    {% set badgeTextColor = config.badgeTextColor.value|default('#ffffff') %}
+    {% set badgeBackgroundColor = config.badgeBackgroundColor.value|default('#0a74da') %}
+    {% set badgeBorderEnabled = config.badgeBorderEnabled.value|default(false) %}
+    {% set badgeBorderColor = config.badgeBorderColor.value|default('#0a74da') %}
+    {% set badgeBorderWidth = config.badgeBorderWidth.value|default('1px') %}
+    {% set badgeBorderRadius = config.badgeBorderRadius.value|default('20px') %}
+    {% set badgeFontSize = config.badgeFontSize.value|default('14px') %}
+    {% set badgeFontWeight = config.badgeFontWeight.value|default('600') %}
+    {% set badgeTextTransform = config.badgeTextTransform.value|default('uppercase') %}
+    {% set badgeLetterSpacing = config.badgeLetterSpacing.value|default('1px') %}
+    {% set badgePosition = config.badgePosition.value|default('top') %}
+    
+    {# === Headline Settings === #}
+    {% set headlineText = config.headlineText.value|default('Ihre Überschrift') %}
+    {% set headlineTag = config.headlineTag.value|default('h2') %}
+    {% set headlineColorType = config.headlineColorType.value|default('solid') %}
+    {% set headlineColor = config.headlineColor.value|default('#1a1a1a') %}
+    {% set headlineGradientStart = config.headlineGradientStart.value|default('#0a74da') %}
+    {% set headlineGradientEnd = config.headlineGradientEnd.value|default('#00c4cc') %}
+    {% set headlineGradientDirection = config.headlineGradientDirection.value|default('90deg') %}
+    {% set headlineFontSize = config.headlineFontSize.value|default('') %}
+    {% set headlineFontWeight = config.headlineFontWeight.value|default('700') %}
+    {% set headlineLineHeight = config.headlineLineHeight.value|default('1.2') %}
+    {% set headlineLetterSpacing = config.headlineLetterSpacing.value|default('0px') %}
+    {% set headlineTextTransform = config.headlineTextTransform.value|default('none') %}
+    
+    {# === Subline Settings === #}
+    {% set sublineEnabled = config.sublineEnabled.value|default(false) %}
+    {% set sublineText = config.sublineText.value|default('') %}
+    {% set sublineTag = config.sublineTag.value|default('p') %}
+    {% set sublineColorType = config.sublineColorType.value|default('solid') %}
+    {% set sublineColor = config.sublineColor.value|default('#666666') %}
+    {% set sublineGradientStart = config.sublineGradientStart.value|default('#666666') %}
+    {% set sublineGradientEnd = config.sublineGradientEnd.value|default('#999999') %}
+    {% set sublineGradientDirection = config.sublineGradientDirection.value|default('90deg') %}
+    {% set sublineFontSize = config.sublineFontSize.value|default('') %}
+    {% set sublineFontWeight = config.sublineFontWeight.value|default('400') %}
+    {% set sublineLineHeight = config.sublineLineHeight.value|default('1.5') %}
+    {% set sublineMaxWidth = config.sublineMaxWidth.value|default('') %}
+    
+    {# === Divider Settings === #}
+    {% set dividerEnabled = config.dividerEnabled.value|default(false) %}
+    {% set dividerPosition = config.dividerPosition.value|default('after-subline') %}
+    {% set dividerAlignment = config.dividerAlignment.value|default('center') %}
+    {% set dividerColor = config.dividerColor.value|default('#0a74da') %}
+    {% set dividerGradient = config.dividerGradient.value|default(false) %}
+    {% set dividerGradientStart = config.dividerGradientStart.value|default('#0a74da') %}
+    {% set dividerGradientEnd = config.dividerGradientEnd.value|default('#00c4cc') %}
+    {% set dividerWidth = config.dividerWidth.value|default('60px') %}
+    {% set dividerHeight = config.dividerHeight.value|default('4px') %}
+    {% set dividerBorderRadius = config.dividerBorderRadius.value|default('2px') %}
+    {% set dividerSpacing = config.dividerSpacing.value|default('20px') %}
+    
+    {# === Layout Settings === #}
+    {% set alignment = config.alignment.value|default('center') %}
+    {% set verticalAlignment = config.verticalAlignment.value|default('flex-start') %}
+    {% set anchorId = config.anchorId.value|default('') %}
+    {% set badgeSpacing = config.badgeSpacing.value|default('16px') %}
+    {% set headlineSpacing = config.headlineSpacing.value|default('16px') %}
+    
+    {# === Animation Settings === #}
+    {% set animationEnabled = config.animationEnabled.value|default(false) %}
+    {% set animationType = config.animationType.value|default('fade-up') %}
+    {% set animationDelay = config.animationDelay.value|default('0') %}
+    
+    {# Unique ID #}
+    {% set elementId = 'bow-headline-' ~ random() %}
+    
+    <style>
+        /* === BOW Headline Element Styles === */
+        #{{ elementId }} {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: {{ verticalAlignment }};
+            {% if alignment == 'left' %}
+            align-items: flex-start;
+            text-align: left;
+            {% elseif alignment == 'right' %}
+            align-items: flex-end;
+            text-align: right;
+            {% else %}
+            align-items: center;
+            text-align: center;
+            {% endif %}
+        }
+        
+        /* === Inline Badge + Headline Row === */
+        #{{ elementId }} .bow-headline-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            {% if alignment == 'left' %}
+            justify-content: flex-start;
+            {% elseif alignment == 'right' %}
+            justify-content: flex-end;
+            {% else %}
+            justify-content: center;
+            {% endif %}
+        }
+        
+        /* === Badge Styles === */
+        #{{ elementId }} .bow-headline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            color: {{ badgeTextColor }};
+            background-color: {{ badgeBackgroundColor }};
+            font-size: {{ badgeFontSize }};
+            font-weight: {{ badgeFontWeight }};
+            text-transform: {{ badgeTextTransform }};
+            letter-spacing: {{ badgeLetterSpacing }};
+            border-radius: {{ badgeBorderRadius }};
+            {% if badgeBorderEnabled %}
+            border: {{ badgeBorderWidth }} solid {{ badgeBorderColor }};
+            {% else %}
+            border: none;
+            {% endif %}
+        }
+        
+        /* Badge Position Top */
+        #{{ elementId }} .bow-headline-badge--top {
+            margin-bottom: {{ badgeSpacing }};
+        }
+        
+        /* Badge Position Inline */
+        #{{ elementId }} .bow-headline-badge--inline {
+            margin-bottom: 0;
+        }
+        
+        #{{ elementId }} .bow-headline-badge .icon {
+            width: 1em;
+            height: 1em;
+            display: inline-flex;
+        }
+        
+        /* === Headline Styles === */
+        #{{ elementId }} .bow-headline-title {
+            margin: 0;
+            padding: 0;
+            font-weight: {{ headlineFontWeight }};
+            line-height: {{ headlineLineHeight }};
+            letter-spacing: {{ headlineLetterSpacing }};
+            text-transform: {{ headlineTextTransform }};
+            {% if headlineFontSize %}
+            font-size: {{ headlineFontSize }};
+            {% endif %}
+            {% if headlineColorType == 'gradient' %}
+            background: linear-gradient({{ headlineGradientDirection }}, {{ headlineGradientStart }}, {{ headlineGradientEnd }});
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            {% else %}
+            color: {{ headlineColor }};
+            {% endif %}
+        }
+        
+        /* === Subline Styles === */
+        #{{ elementId }} .bow-headline-subline {
+            margin: {{ headlineSpacing }} 0 0 0;
+            padding: 0;
+            font-weight: {{ sublineFontWeight }};
+            line-height: {{ sublineLineHeight }};
+            {% if sublineFontSize %}
+            font-size: {{ sublineFontSize }};
+            {% endif %}
+            {% if sublineMaxWidth %}
+            max-width: {{ sublineMaxWidth }};
+            {% endif %}
+            {% if sublineColorType == 'gradient' %}
+            background: linear-gradient({{ sublineGradientDirection }}, {{ sublineGradientStart }}, {{ sublineGradientEnd }});
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            {% else %}
+            color: {{ sublineColor }};
+            {% endif %}
+        }
+        
+        /* === Divider Styles === */
+        #{{ elementId }} .bow-headline-divider {
+            width: {{ dividerWidth }};
+            height: {{ dividerHeight }};
+            border-radius: {{ dividerBorderRadius }};
+            margin: {{ dividerSpacing }} 0;
+            {% if dividerGradient %}
+            background: linear-gradient(90deg, {{ dividerGradientStart }}, {{ dividerGradientEnd }});
+            {% else %}
+            background-color: {{ dividerColor }};
+            {% endif %}
+            {% if dividerAlignment == 'left' %}
+            align-self: flex-start;
+            {% elseif dividerAlignment == 'right' %}
+            align-self: flex-end;
+            {% else %}
+            align-self: center;
+            {% endif %}
+        }
+        
+        /* === Animation === */
+        {% if animationEnabled %}
+        #{{ elementId }} {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            transition-delay: {{ animationDelay }}ms;
+        }
+        
+        #{{ elementId }}.bow-animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        {% if animationType == 'fade-in' %}
+        #{{ elementId }} { transform: none; }
+        {% elseif animationType == 'slide-left' %}
+        #{{ elementId }} { transform: translateX(-50px); }
+        #{{ elementId }}.bow-animated { transform: translateX(0); }
+        {% elseif animationType == 'slide-right' %}
+        #{{ elementId }} { transform: translateX(50px); }
+        #{{ elementId }}.bow-animated { transform: translateX(0); }
+        {% elseif animationType == 'zoom-in' %}
+        #{{ elementId }} { transform: scale(0.8); }
+        #{{ elementId }}.bow-animated { transform: scale(1); }
+        {% endif %}
+        {% endif %}
+        
+        /* === Responsive === */
+        @media (max-width: 575px) {
+            #{{ elementId }} .bow-headline-title {
+                {% if headlineFontSize %}
+                font-size: calc({{ headlineFontSize }} * 0.75);
+                {% endif %}
+            }
+            
+            #{{ elementId }} .bow-headline-subline {
+                {% if sublineMaxWidth %}
+                max-width: 100%;
+                {% endif %}
+            }
+            
+            #{{ elementId }} .bow-headline-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+    <div id="{{ elementId }}" 
+         class="cms-element-bow-headline"
+         {% if anchorId %}data-anchor-id="{{ anchorId }}"{% endif %}
+         {% if animationEnabled %}data-bow-headline-animate="true"{% endif %}>
+
+        {% if anchorId %}
+            <span id="{{ anchorId }}" class="bow-headline-anchor" aria-hidden="true"></span>
+        {% endif %}
+        
+        {% if badgePosition == 'inline-left' and badgeEnabled and badgeText %}
+            {# === Badge Inline mit Headline === #}
+            <div class="bow-headline-row">
+                <div class="bow-headline-badge bow-headline-badge--inline">
+                    {% if badgeIcon %}
+                        {% sw_icon badgeIcon style { 'size': 'xs' } %}
+                    {% endif %}
+                    <span>{{ badgeText }}</span>
+                </div>
+                <{{ headlineTag }} class="bow-headline-title">
+                    {{ headlineText|raw }}
+                </{{ headlineTag }}>
+            </div>
+        {% else %}
+            {# === Badge über Headline (Standard) === #}
+            {% if badgeEnabled and badgeText %}
+                <div class="bow-headline-badge bow-headline-badge--top">
+                    {% if badgeIcon %}
+                        {% sw_icon badgeIcon style { 'size': 'xs' } %}
+                    {% endif %}
+                    <span>{{ badgeText }}</span>
+                </div>
+                
+                {# Divider after Badge #}
+                {% if dividerEnabled and dividerPosition == 'after-badge' %}
+                    <div class="bow-headline-divider"></div>
+                {% endif %}
+            {% endif %}
+            
+            {# === Headline === #}
+            <{{ headlineTag }} class="bow-headline-title">
+                {{ headlineText|raw }}
+            </{{ headlineTag }}>
+        {% endif %}
+        
+        {# === Divider after Headline === #}
+        {% if dividerEnabled and dividerPosition == 'after-headline' %}
+            <div class="bow-headline-divider"></div>
+        {% endif %}
+
+        {# === Subline === #}
+        {% if sublineEnabled and sublineText %}
+            <{{ sublineTag }} class="bow-headline-subline">
+                {{ sublineText|raw }}
+            </{{ sublineTag }}>
+        {% endif %}
+        
+        {# Divider after Subline (at the end) - Default #}
+        {% if dividerEnabled and dividerPosition == 'after-subline' %}
+            <div class="bow-headline-divider"></div>
+        {% endif %}
+        
+    </div>
+    
+    {# Animation Script #}
+    {% if animationEnabled %}
+    <script>
+    (function() {
+        const element = document.getElementById('{{ elementId }}');
+        if (!element) return;
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    element.classList.add('bow-animated');
+                    observer.unobserve(element);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        observer.observe(element);
+    })();
+    </script>
+    {% endif %}
+    
+{% endblock %}

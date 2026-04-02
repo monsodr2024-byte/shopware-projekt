@@ -1,0 +1,25 @@
+.preview-row {
+  margin: 8px;
+
+  .preview-txt {
+    height: 8px;
+    margin: 6px 0;
+    background: #afafaf;
+    border-radius: 6px;
+
+    &.header {
+      height: 12px;
+      margin: 6px 0 8px;
+    }
+  }
+
+  .col-12 {
+    width: 100%;
+  }
+  .col-8 {
+    width: 66.6666%;
+  }
+  .col-6 {
+    width: 50%;
+  }
+}

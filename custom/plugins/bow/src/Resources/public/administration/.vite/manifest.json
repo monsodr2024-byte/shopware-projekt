@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/bow-cms-elements-lIIibzrK.js",
+    "name": "bow-cms-elements",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/bow-cms-elements-B6O8ST8b.css"
+    ]
+  }
+}

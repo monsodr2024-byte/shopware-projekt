@@ -1,0 +1,527 @@
+{% block element_bow_logo_slider %}
+    {# BOW Logo Slider - Konfigurierbarer Slider/Carousel/Grid #}
+    
+    {# === Get Config and Data === #}
+    {% set config = element.config %}
+    
+    {# SliderItems aus element.data (vom DataResolver) oder Fallback auf config #}
+    {% set sliderItems = element.data.sliderItems|default([]) %}
+    {% if sliderItems is empty and config.sliderItems.value is defined %}
+        {% set sliderItems = config.sliderItems.value|default([]) %}
+    {% endif %}
+    
+    {# === Config Values === #}
+    {% set displayMode = config.displayMode.value|default('slider') %}
+    {% set logoHeight = config.logoHeight.value|default('80px') %}
+    {% set logoMaxWidth = config.logoMaxWidth.value|default('180px') %}
+    {% set objectFit = config.objectFit.value|default('contain') %}
+    {% set logosPerRow = config.logosPerRow.value|default(5) %}
+    {% set logosPerRowTablet = config.logosPerRowTablet.value|default(3) %}
+    {% set logosPerRowMobile = config.logosPerRowMobile.value|default(2) %}
+    {% set logoGap = config.logoGap.value|default('32px') %}
+    {% set autoplay = config.autoplay.value|default(true) %}
+    {% set speed = config.speed.value|default(4000) %}
+    {% set pauseOnHover = config.pauseOnHover.value|default(true) %}
+    {% set transitionDuration = config.transitionDuration.value|default('500ms') %}
+    {% set hoverEffect = config.hoverEffect.value|default('scale') %}
+    {% set grayscale = config.grayscale.value|default(true) %}
+    {% set hoverScale = config.hoverScale.value|default('1.1') %}
+    {% set hoverOpacity = config.hoverOpacity.value|default('0.7') %}
+    {% set showNavigation = config.showNavigation.value|default(true) %}
+    {% set showDots = config.showDots.value|default(false) %}
+    {% set backgroundColor = config.backgroundColor.value|default('transparent') %}
+    {% set padding = config.padding.value|default('20px 0') %}
+    {% set borderRadius = config.borderRadius.value|default('0px') %}
+    {% set openInNewTab = config.openInNewTab.value|default(true) %}
+
+    {# Unique ID für dieses Element #}
+    {% set elementId = 'bow-logo-slider-' ~ random() %}
+
+    <style>
+        /* === BOW Logo Slider Styles === */
+        #{{ elementId }} {
+            --bow-logo-height: {{ logoHeight }};
+            --bow-logo-max-width: {{ logoMaxWidth }};
+            --bow-logo-gap: {{ logoGap }};
+            --bow-logos-per-row: {{ logosPerRow }};
+            --bow-logos-per-row-tablet: {{ logosPerRowTablet }};
+            --bow-logos-per-row-mobile: {{ logosPerRowMobile }};
+            --bow-hover-scale: {{ hoverScale }};
+            --bow-hover-opacity: {{ hoverOpacity }};
+            --bow-transition-duration: {{ transitionDuration }};
+            --bow-bg-color: {{ backgroundColor }};
+            --bow-padding: {{ padding }};
+            --bow-border-radius: {{ borderRadius }};
+        }
+        
+        #{{ elementId }} .bow-logo-slider-wrapper {
+            background-color: var(--bow-bg-color);
+            padding: var(--bow-padding);
+            border-radius: var(--bow-border-radius);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* === Logo Item Styling === */
+        #{{ elementId }} .bow-logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: var(--bow-logo-height);
+            padding: 10px;
+            transition: all var(--bow-transition-duration) ease;
+        }
+        
+        #{{ elementId }} .bow-logo-item img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: {{ objectFit }};
+            transition: all var(--bow-transition-duration) ease;
+        }
+        
+        #{{ elementId }} .bow-logo-item a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* === Grayscale Effect === */
+        {% if grayscale %}
+        #{{ elementId }} .bow-logo-item img {
+            filter: grayscale(100%);
+        }
+        #{{ elementId }} .bow-logo-item:hover img {
+            filter: grayscale(0%);
+        }
+        {% endif %}
+        
+        /* === Hover Effects === */
+        {% if hoverEffect == 'scale' %}
+        #{{ elementId }} .bow-logo-item:hover {
+            transform: scale(var(--bow-hover-scale));
+        }
+        {% elseif hoverEffect == 'opacity' %}
+        #{{ elementId }} .bow-logo-item {
+            opacity: var(--bow-hover-opacity);
+        }
+        #{{ elementId }} .bow-logo-item:hover {
+            opacity: 1;
+        }
+        {% elseif hoverEffect == 'shadow' %}
+        #{{ elementId }} .bow-logo-item:hover {
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+        }
+        #{{ elementId }}{% if grayscale %} .bow-logo-item:hover img{% else %} .bow-logo-item:hover{% endif %} {
+            {% if grayscale %}filter: grayscale(0%) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));{% endif %}
+        }
+        {% elseif hoverEffect == 'lift' %}
+        #{{ elementId }} .bow-logo-item:hover {
+            transform: translateY(-8px);
+        }
+        {% endif %}
+        
+        /* === Static Grid Mode === */
+        {% if displayMode == 'static' %}
+        #{{ elementId }} .bow-logo-grid {
+            display: grid;
+            grid-template-columns: repeat(var(--bow-logos-per-row), 1fr);
+            gap: var(--bow-logo-gap);
+            align-items: center;
+            justify-items: center;
+        }
+        
+        @media (max-width: 991px) {
+            #{{ elementId }} .bow-logo-grid {
+                grid-template-columns: repeat(var(--bow-logos-per-row-tablet), 1fr);
+            }
+        }
+        
+        @media (max-width: 575px) {
+            #{{ elementId }} .bow-logo-grid {
+                grid-template-columns: repeat(var(--bow-logos-per-row-mobile), 1fr);
+            }
+        }
+        {% endif %}
+        
+        /* === Slider Mode === */
+        {% if displayMode == 'slider' %}
+        #{{ elementId }} .bow-logo-slider-track {
+            display: flex;
+            gap: var(--bow-logo-gap);
+            transition: transform var(--bow-transition-duration) ease;
+        }
+        
+        #{{ elementId }} .bow-logo-item {
+            flex: 0 0 calc((100% - (var(--bow-logos-per-row) - 1) * var(--bow-logo-gap)) / var(--bow-logos-per-row));
+            max-width: calc((100% - (var(--bow-logos-per-row) - 1) * var(--bow-logo-gap)) / var(--bow-logos-per-row));
+        }
+        
+        @media (max-width: 991px) {
+            #{{ elementId }} .bow-logo-item {
+                flex: 0 0 calc((100% - (var(--bow-logos-per-row-tablet) - 1) * var(--bow-logo-gap)) / var(--bow-logos-per-row-tablet));
+                max-width: calc((100% - (var(--bow-logos-per-row-tablet) - 1) * var(--bow-logo-gap)) / var(--bow-logos-per-row-tablet));
+            }
+        }
+        
+        @media (max-width: 575px) {
+            #{{ elementId }} .bow-logo-item {
+                flex: 0 0 calc((100% - (var(--bow-logos-per-row-mobile) - 1) * var(--bow-logo-gap)) / var(--bow-logos-per-row-mobile));
+                max-width: calc((100% - (var(--bow-logos-per-row-mobile) - 1) * var(--bow-logo-gap)) / var(--bow-logos-per-row-mobile));
+            }
+        }
+        {% endif %}
+        
+        /* === Carousel Mode (Endless Scroll) === */
+        {% if displayMode == 'carousel' %}
+        #{{ elementId }} .bow-logo-carousel {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #{{ elementId }} .bow-logo-carousel-track {
+            display: flex;
+            gap: var(--bow-logo-gap);
+            animation: bow-logo-scroll {{ speed / 1000 * (sliderItems|length) }}s linear infinite;
+            width: max-content;
+        }
+        
+        {% if pauseOnHover %}
+        #{{ elementId }} .bow-logo-carousel:hover .bow-logo-carousel-track {
+            animation-play-state: paused;
+        }
+        {% endif %}
+        
+        #{{ elementId }} .bow-logo-carousel .bow-logo-item {
+            flex-shrink: 0;
+            width: var(--bow-logo-max-width);
+        }
+        
+        @keyframes bow-logo-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-50% - var(--bow-logo-gap) / 2));
+            }
+        }
+        {% endif %}
+        
+        /* === Navigation Buttons === */
+        #{{ elementId }} .bow-logo-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #{{ elementId }} .bow-logo-nav:hover {
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        #{{ elementId }} .bow-logo-nav-prev {
+            left: 10px;
+        }
+        
+        #{{ elementId }} .bow-logo-nav-next {
+            right: 10px;
+        }
+        
+        #{{ elementId }} .bow-logo-nav svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        {% if not showNavigation %}
+        #{{ elementId }} .bow-logo-nav {
+            display: none;
+        }
+        {% endif %}
+        
+        /* === Dots Navigation === */
+        #{{ elementId }} .bow-logo-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        #{{ elementId }} .bow-logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        #{{ elementId }} .bow-logo-dot.active,
+        #{{ elementId }} .bow-logo-dot:hover {
+            background: #333;
+        }
+        
+        {% if not showDots %}
+        #{{ elementId }} .bow-logo-dots {
+            display: none;
+        }
+        {% endif %}
+    </style>
+
+    <div id="{{ elementId }}" class="cms-element-bow-logo-slider" 
+         data-bow-logo-slider="true"
+         data-display-mode="{{ displayMode }}"
+         data-autoplay="{{ autoplay ? 'true' : 'false' }}"
+         data-speed="{{ speed }}"
+         data-pause-on-hover="{{ pauseOnHover ? 'true' : 'false' }}"
+         data-logos-per-row="{{ logosPerRow }}"
+         data-logos-per-row-tablet="{{ logosPerRowTablet }}"
+         data-logos-per-row-mobile="{{ logosPerRowMobile }}">
+        
+        <div class="bow-logo-slider-wrapper">
+            {% if displayMode == 'static' %}
+                {# === Static Grid === #}
+                <div class="bow-logo-grid">
+                    {% for item in sliderItems %}
+                        {# Unterstützt sowohl item.media (DataResolver) als auch item.mediaUrl (Fallback) #}
+                        {% set mediaUrl = item.media.url|default(item.mediaUrl|default(null)) %}
+                        {% set mediaAlt = item.media.translated.alt|default(item.media.fileName|default('Logo')) %}
+                        {% set mediaTitle = item.media.translated.title|default('') %}
+                        
+                        {% if mediaUrl %}
+                            <div class="bow-logo-item">
+                                {% if item.url is defined and item.url %}
+                                    <a href="{{ item.url }}" {% if openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                                        <img src="{{ mediaUrl }}" 
+                                             alt="{{ mediaAlt }}" 
+                                             title="{{ mediaTitle }}"
+                                             loading="lazy">
+                                    </a>
+                                {% else %}
+                                    <img src="{{ mediaUrl }}" 
+                                         alt="{{ mediaAlt }}" 
+                                         title="{{ mediaTitle }}"
+                                         loading="lazy">
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                
+            {% elseif displayMode == 'carousel' %}
+                {# === Endless Carousel === #}
+                <div class="bow-logo-carousel">
+                    <div class="bow-logo-carousel-track">
+                        {# Original items #}
+                        {% for item in sliderItems %}
+                            {% set mediaUrl = item.media.url|default(item.mediaUrl|default(null)) %}
+                            {% set mediaAlt = item.media.translated.alt|default(item.media.fileName|default('Logo')) %}
+                            {% set mediaTitle = item.media.translated.title|default('') %}
+                            
+                            {% if mediaUrl %}
+                                <div class="bow-logo-item">
+                                    {% if item.url is defined and item.url %}
+                                        <a href="{{ item.url }}" {% if openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                                            <img src="{{ mediaUrl }}" 
+                                                 alt="{{ mediaAlt }}" 
+                                                 title="{{ mediaTitle }}"
+                                                 loading="lazy">
+                                        </a>
+                                    {% else %}
+                                        <img src="{{ mediaUrl }}" 
+                                             alt="{{ mediaAlt }}" 
+                                             title="{{ mediaTitle }}"
+                                             loading="lazy">
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        {# Duplicated items for seamless loop #}
+                        {% for item in sliderItems %}
+                            {% set mediaUrl = item.media.url|default(item.mediaUrl|default(null)) %}
+                            {% set mediaAlt = item.media.translated.alt|default(item.media.fileName|default('Logo')) %}
+                            
+                            {% if mediaUrl %}
+                                <div class="bow-logo-item" aria-hidden="true">
+                                    {% if item.url is defined and item.url %}
+                                        <a href="{{ item.url }}" tabindex="-1" {% if openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                                            <img src="{{ mediaUrl }}" 
+                                                 alt="{{ mediaAlt }}" 
+                                                 loading="lazy">
+                                        </a>
+                                    {% else %}
+                                        <img src="{{ mediaUrl }}" 
+                                             alt="{{ mediaAlt }}" 
+                                             loading="lazy">
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                
+            {% else %}
+                {# === Slider Mode (Default) === #}
+                <div class="bow-logo-slider-container">
+                    <div class="bow-logo-slider-track">
+                        {% for item in sliderItems %}
+                            {% set mediaUrl = item.media.url|default(item.mediaUrl|default(null)) %}
+                            {% set mediaAlt = item.media.translated.alt|default(item.media.fileName|default('Logo')) %}
+                            {% set mediaTitle = item.media.translated.title|default('') %}
+                            
+                            {% if mediaUrl %}
+                                <div class="bow-logo-item" data-slide-index="{{ loop.index0 }}">
+                                    {% if item.url is defined and item.url %}
+                                        <a href="{{ item.url }}" {% if openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                                            <img src="{{ mediaUrl }}" 
+                                                 alt="{{ mediaAlt }}" 
+                                                 title="{{ mediaTitle }}"
+                                                 loading="lazy">
+                                        </a>
+                                    {% else %}
+                                        <img src="{{ mediaUrl }}" 
+                                             alt="{{ mediaAlt }}" 
+                                             title="{{ mediaTitle }}"
+                                             loading="lazy">
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                {% if showNavigation and sliderItems|length > logosPerRow %}
+                    <button class="bow-logo-nav bow-logo-nav-prev" aria-label="Vorherige Logos">
+                        {% sw_icon 'arrow-head-left' %}
+                    </button>
+                    <button class="bow-logo-nav bow-logo-nav-next" aria-label="Nächste Logos">
+                        {% sw_icon 'arrow-head-right' %}
+                    </button>
+                {% endif %}
+                
+                {% if showDots and sliderItems|length > logosPerRow %}
+                    {% set totalSlides = ((sliderItems|length - logosPerRow) / 1)|round(0, 'ceil') + 1 %}
+                    <div class="bow-logo-dots">
+                        {% for i in 1..totalSlides %}
+                            <button class="bow-logo-dot{% if loop.first %} active{% endif %}" 
+                                    data-slide="{{ loop.index0 }}"
+                                    aria-label="Gehe zu Folie {{ i }}"></button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    {% if displayMode == 'slider' and sliderItems|length > logosPerRow %}
+    <script>
+    (function() {
+        const element = document.getElementById('{{ elementId }}');
+        if (!element) return;
+        
+        const track = element.querySelector('.bow-logo-slider-track');
+        const items = element.querySelectorAll('.bow-logo-item');
+        const prevBtn = element.querySelector('.bow-logo-nav-prev');
+        const nextBtn = element.querySelector('.bow-logo-nav-next');
+        const dots = element.querySelectorAll('.bow-logo-dot');
+        
+        if (!track || items.length === 0) return;
+        
+        let currentSlide = 0;
+        let autoplayInterval = null;
+        const autoplay = {{ autoplay ? 'true' : 'false' }};
+        const speed = {{ speed }};
+        const pauseOnHover = {{ pauseOnHover ? 'true' : 'false' }};
+        
+        function getLogosPerRow() {
+            if (window.innerWidth <= 575) return {{ logosPerRowMobile }};
+            if (window.innerWidth <= 991) return {{ logosPerRowTablet }};
+            return {{ logosPerRow }};
+        }
+        
+        function getMaxSlide() {
+            return Math.max(0, items.length - getLogosPerRow());
+        }
+        
+        function updateSlider() {
+            const logosPerRow = getLogosPerRow();
+            const gap = parseFloat(getComputedStyle(element).getPropertyValue('--bow-logo-gap')) || 32;
+            const itemWidth = (track.offsetWidth - (logosPerRow - 1) * gap) / logosPerRow;
+            const offset = currentSlide * (itemWidth + gap);
+            track.style.transform = `translateX(-${offset}px)`;
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = currentSlide >= getMaxSlide() ? 0 : currentSlide + 1;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentSlide = currentSlide <= 0 ? getMaxSlide() : currentSlide - 1;
+            updateSlider();
+        }
+        
+        function startAutoplay() {
+            if (autoplay && !autoplayInterval) {
+                autoplayInterval = setInterval(nextSlide, speed);
+            }
+        }
+        
+        function stopAutoplay() {
+            if (autoplayInterval) {
+                clearInterval(autoplayInterval);
+                autoplayInterval = null;
+            }
+        }
+        
+        // Event Listeners
+        if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); });
+        
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                currentSlide = Math.min(i, getMaxSlide());
+                updateSlider();
+            });
+        });
+        
+        if (pauseOnHover) {
+            element.addEventListener('mouseenter', stopAutoplay);
+            element.addEventListener('mouseleave', startAutoplay);
+        }
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            if (currentSlide > getMaxSlide()) {
+                currentSlide = getMaxSlide();
+            }
+            updateSlider();
+        });
+        
+        // Initialize
+        updateSlider();
+        startAutoplay();
+    })();
+    </script>
+    {% endif %}
+{% endblock %}

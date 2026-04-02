@@ -1,0 +1,18 @@
+{% block element_bow_linked_box %}
+<a class="cms-element-bow-linked-box" {% if element.config.url.value %}href="{{ element.config.url.value }}"{% endif %}>
+    <div class="cms-element-bow-linked-box-icon">
+       <img
+           src="{{ element.data.media.url }}"
+           alt="{{ (element.data.media.translated.alt ?: '') }}"
+           title="{{ (element.data.media.translated.title ?: '') }}">
+    </div>
+    <div class="cms-element-bow-linked-box-text">
+        <div class="cms-element-bow-linked-box-text-title">
+            {{ element.config.title.value|raw }}
+        </div>
+        <div class="cms-element-bow-linked-box-text-content">
+            {{ element.config.content.value|raw }}
+        </div>
+    </div>
+</a>
+{% endblock %}

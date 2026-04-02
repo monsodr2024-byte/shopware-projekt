@@ -1,0 +1,522 @@
+{% block sw_cms_el_config_bow_profile %}
+<div class="sw-cms-el-config-bow-profile">
+    <sw-tabs default-item="content" small>
+        <template #default="{ active }">
+            <sw-tabs-item name="content" :active-tab="active">
+                Profil
+            </sw-tabs-item>
+            <sw-tabs-item name="layout" :active-tab="active">
+                Layout
+            </sw-tabs-item>
+            <sw-tabs-item name="styling" :active-tab="active">
+                Styling
+            </sw-tabs-item>
+            <sw-tabs-item name="colors" :active-tab="active">
+                Farben
+            </sw-tabs-item>
+            <sw-tabs-item name="advanced" :active-tab="active">
+                Erweitert
+            </sw-tabs-item>
+        </template>
+
+        <template #content="{ active }">
+            {# === TAB: Profil === #}
+            <sw-container v-if="active === 'content'" class="sw-cms-el-config-bow-profile__tab-content">
+                
+                {# Image Upload #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.mediaLabel')"
+                    :config="element.config.media">
+                    <sw-media-upload-v2
+                        variant="regular"
+                        :upload-tag="uploadTag"
+                        :source="previewSource"
+                        :allow-multi-select="false"
+                        :default-folder="cmsPageState.pageEntityName"
+                        :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+                        @media-upload-sidebar-open="onOpenMediaModal"
+                        @media-upload-remove-image="onImageRemove"
+                    />
+
+                    <sw-upload-listener
+                        :upload-tag="uploadTag"
+                        auto-upload
+                        @media-upload-finish="onImageUpload"
+                    />
+                </sw-cms-mapping-field>
+
+                {# Media Modal #}
+                <sw-media-modal-v2
+                    v-if="mediaModalIsOpen"
+                    variant="full"
+                    :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+                    :entity-context="cmsPageState.entityName"
+                    :allow-multi-select="false"
+                    :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                    @media-upload-remove-image="onImageRemove"
+                    @media-modal-selection-change="onSelectionChanges"
+                    @modal-close="onCloseModal"
+                />
+
+                {# Person Name #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personNameLabel')"
+                    :config="element.config.personName">
+                    <sw-text-field
+                        v-model:value="element.config.personName.value"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personNamePlaceholder')">
+                    </sw-text-field>
+                </sw-cms-mapping-field>
+
+                {# Alternate Name (Alias) #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personAlternateNameLabel')"
+                    :config="element.config.personAlternateName">
+                    <sw-text-field
+                        v-model:value="element.config.personAlternateName.value"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personAlternateNamePlaceholder')">
+                    </sw-text-field>
+                </sw-cms-mapping-field>
+
+                {# Description (Role/Position) #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personDescriptionLabel')"
+                    :config="element.config.personDescription">
+                    <sw-text-field
+                        v-model:value="element.config.personDescription.value"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personDescriptionPlaceholder')">
+                    </sw-text-field>
+                </sw-cms-mapping-field>
+
+                {# Bio #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personBioLabel')"
+                    :config="element.config.personBio">
+                    <sw-textarea-field
+                        :modelValue="element.config.personBio.value"
+                        @update:modelValue="element.config.personBio.value = $event; $emit('element-update', element)"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personBioPlaceholder')">
+                    </sw-textarea-field>
+                </sw-cms-mapping-field>
+
+                <sw-card-section divider="top">
+                    <template #default>
+                        <h4>Kontakt</h4>
+                    </template>
+                </sw-card-section>
+
+                {# Email #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personEmailLabel')"
+                    :config="element.config.personEmail">
+                    <sw-text-field
+                        v-model:value="element.config.personEmail.value"
+                        type="email"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personEmailPlaceholder')">
+                    </sw-text-field>
+                </sw-cms-mapping-field>
+
+                {# Phone #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personPhoneLabel')"
+                    :config="element.config.personPhone">
+                    <sw-text-field
+                        v-model:value="element.config.personPhone.value"
+                        type="tel"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personPhonePlaceholder')">
+                    </sw-text-field>
+                </sw-cms-mapping-field>
+
+                {# Website #}
+                <sw-cms-mapping-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.personWebsiteLabel')"
+                    :config="element.config.personWebsite">
+                    <sw-text-field
+                        v-model:value="element.config.personWebsite.value"
+                        type="url"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.personWebsitePlaceholder')">
+                    </sw-text-field>
+                </sw-cms-mapping-field>
+
+                <sw-card-section divider="top">
+                    <template #default>
+                        <h4>Social Links</h4>
+                    </template>
+                </sw-card-section>
+
+                {# Social Links #}
+                <div class="bow-profile-social-links">
+                    <div v-for="(link, index) in socialLinks" :key="index" class="bow-profile-social-link-item">
+                        <sw-single-select
+                            :value="link.platform"
+                            :options="socialPlatformOptions"
+                            @update:value="updateSocialLink(index, 'platform', $event)"
+                            size="small"
+                            class="bow-profile-social-link-item__platform">
+                        </sw-single-select>
+                        <sw-text-field
+                            :value="link.url"
+                            @update:value="updateSocialLink(index, 'url', $event)"
+                            placeholder="https://..."
+                            size="small"
+                            class="bow-profile-social-link-item__url">
+                        </sw-text-field>
+                        <sw-button
+                            variant="danger"
+                            size="small"
+                            square
+                            @click="removeSocialLink(index)">
+                            <sw-icon name="regular-trash" size="16" />
+                        </sw-button>
+                    </div>
+                    <sw-button
+                        variant="ghost"
+                        size="small"
+                        @click="addSocialLink">
+                        <sw-icon name="regular-plus" size="16" />
+                        Social Link hinzufügen
+                    </sw-button>
+                </div>
+
+            </sw-container>
+
+            {# === TAB: Layout === #}
+            <sw-container v-if="active === 'layout'" class="sw-cms-el-config-bow-profile__tab-layout">
+                
+                {# Layout Type #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowProfile.config.layoutTypeLabel')"
+                    v-model:value="element.config.layoutType.value"
+                    :options="layoutTypeOptions">
+                </sw-single-select>
+
+                {# Content Alignment #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowProfile.config.contentAlignmentLabel')"
+                    v-model:value="element.config.contentAlignment.value"
+                    :options="contentAlignmentOptions">
+                </sw-single-select>
+
+                {# Image Position (for Card) #}
+                <sw-single-select
+                    v-if="element.config.layoutType.value === 'card'"
+                    :label="$tc('sw-cms.elements.bowProfile.config.imagePositionLabel')"
+                    v-model:value="element.config.imagePosition.value"
+                    :options="imagePositionOptions">
+                </sw-single-select>
+
+                {# Image Focus Point (for Card & Avatar) #}
+                <sw-single-select
+                    v-if="element.config.layoutType.value === 'card' || element.config.layoutType.value === 'avatar'"
+                    :label="$tc('sw-cms.elements.bowProfile.config.imageFocusPointLabel')"
+                    v-model:value="element.config.imageFocusPoint.value"
+                    :options="imageFocusPointOptions"
+                    :helpText="$tc('sw-cms.elements.bowProfile.config.imageFocusPointHelpText')">
+                </sw-single-select>
+
+                {# Avatar Settings #}
+                <template v-if="element.config.layoutType.value === 'avatar'">
+                    <sw-card-section divider="top">
+                        <template #default><h4>Avatar Einstellungen</h4></template>
+                    </sw-card-section>
+
+                    <sw-text-field
+                        :label="$tc('sw-cms.elements.bowProfile.config.avatarSizeLabel')"
+                        v-model:value="element.config.avatarSize.value"
+                        placeholder="120px">
+                    </sw-text-field>
+
+                    <sw-text-field
+                        :label="$tc('sw-cms.elements.bowProfile.config.avatarBorderWidthLabel')"
+                        v-model:value="element.config.avatarBorderWidth.value"
+                        placeholder="4px">
+                    </sw-text-field>
+
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowProfile.config.avatarBorderColorLabel')"
+                        v-model:value="element.config.avatarBorderColor.value">
+                    </sw-colorpicker>
+                </template>
+
+                {# Hero Settings #}
+                <template v-if="element.config.layoutType.value === 'hero'">
+                    <sw-card-section divider="top">
+                        <template #default><h4>Hero Einstellungen</h4></template>
+                    </sw-card-section>
+
+                    <sw-text-field
+                        :label="$tc('sw-cms.elements.bowProfile.config.heroHeightLabel')"
+                        v-model:value="element.config.heroHeight.value"
+                        placeholder="400px">
+                    </sw-text-field>
+
+                    <sw-text-field
+                        :label="$tc('sw-cms.elements.bowProfile.config.heroImagePositionLabel')"
+                        v-model:value="element.config.heroImagePosition.value"
+                        placeholder="center center">
+                    </sw-text-field>
+
+                    <sw-card-section divider="top">
+                        <template #default><h4>Overlay</h4></template>
+                    </sw-card-section>
+
+                    <sw-switch-field
+                        :label="$tc('sw-cms.elements.bowProfile.config.overlayEnabledLabel')"
+                        v-model:value="element.config.overlayEnabled.value">
+                    </sw-switch-field>
+
+                    <sw-colorpicker
+                        v-if="element.config.overlayEnabled.value"
+                        :label="$tc('sw-cms.elements.bowProfile.config.overlayColorLabel')"
+                        v-model:value="element.config.overlayColor.value"
+                        :alpha="true">
+                    </sw-colorpicker>
+
+                    <sw-text-field
+                        v-if="element.config.overlayEnabled.value"
+                        :label="$tc('sw-cms.elements.bowProfile.config.overlayGradientLabel')"
+                        v-model:value="element.config.overlayGradient.value"
+                        :placeholder="$tc('sw-cms.elements.bowProfile.config.overlayGradientPlaceholder')">
+                    </sw-text-field>
+                </template>
+
+            </sw-container>
+
+            {# === TAB: Styling === #}
+            <sw-container v-if="active === 'styling'" class="sw-cms-el-config-bow-profile__tab-styling">
+                
+                <sw-card-section divider="bottom">
+                    <template #default><h4>Container</h4></template>
+                </sw-card-section>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.containerPaddingLabel')"
+                    v-model:value="element.config.containerPadding.value"
+                    placeholder="32px">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.containerBorderRadiusLabel')"
+                    v-model:value="element.config.containerBorderRadius.value"
+                    placeholder="16px">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.containerBorderWidthLabel')"
+                    v-model:value="element.config.containerBorderWidth.value"
+                    placeholder="0">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.containerShadowLabel')"
+                    v-model:value="element.config.containerShadow.value"
+                    placeholder="0 4px 20px rgba(0, 0, 0, 0.08)">
+                </sw-text-field>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Typografie - Name</h4></template>
+                </sw-card-section>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.nameFontSizeLabel')"
+                    v-model:value="element.config.nameFontSize.value"
+                    placeholder="1.75rem">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.nameFontWeightLabel')"
+                    v-model:value="element.config.nameFontWeight.value"
+                    placeholder="700">
+                </sw-text-field>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Typografie - Position</h4></template>
+                </sw-card-section>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.roleFontSizeLabel')"
+                    v-model:value="element.config.roleFontSize.value"
+                    placeholder="1rem">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.roleFontWeightLabel')"
+                    v-model:value="element.config.roleFontWeight.value"
+                    placeholder="600">
+                </sw-text-field>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Typografie - Bio</h4></template>
+                </sw-card-section>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.bioFontSizeLabel')"
+                    v-model:value="element.config.bioFontSize.value"
+                    placeholder="1rem">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.bioLineHeightLabel')"
+                    v-model:value="element.config.bioLineHeight.value"
+                    placeholder="1.6">
+                </sw-text-field>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Social Icons</h4></template>
+                </sw-card-section>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.socialIconSizeLabel')"
+                    v-model:value="element.config.socialIconSize.value"
+                    placeholder="24px">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.socialIconBorderRadiusLabel')"
+                    v-model:value="element.config.socialIconBorderRadius.value"
+                    placeholder="50%">
+                </sw-text-field>
+
+            </sw-container>
+
+            {# === TAB: Farben === #}
+            <sw-container v-if="active === 'colors'" class="sw-cms-el-config-bow-profile__tab-colors">
+                
+                <sw-card-section divider="bottom">
+                    <template #default><h4>Container</h4></template>
+                </sw-card-section>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.containerBackgroundColorLabel')"
+                    v-model:value="element.config.containerBackgroundColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.containerBorderColorLabel')"
+                    v-model:value="element.config.containerBorderColor.value">
+                </sw-colorpicker>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Text</h4></template>
+                </sw-card-section>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.nameColorLabel')"
+                    v-model:value="element.config.nameColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.roleColorLabel')"
+                    v-model:value="element.config.roleColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.bioColorLabel')"
+                    v-model:value="element.config.bioColor.value">
+                </sw-colorpicker>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Kontakt & Social</h4></template>
+                </sw-card-section>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.contactColorLabel')"
+                    v-model:value="element.config.contactColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.contactIconColorLabel')"
+                    v-model:value="element.config.contactIconColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.socialIconColorLabel')"
+                    v-model:value="element.config.socialIconColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.socialIconColorHoverLabel')"
+                    v-model:value="element.config.socialIconColorHover.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.socialIconBackgroundLabel')"
+                    v-model:value="element.config.socialIconBackground.value"
+                    :alpha="true">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowProfile.config.socialIconBackgroundHoverLabel')"
+                    v-model:value="element.config.socialIconBackgroundHover.value"
+                    :alpha="true">
+                </sw-colorpicker>
+
+            </sw-container>
+
+            {# === TAB: Erweitert === #}
+            <sw-container v-if="active === 'advanced'" class="sw-cms-el-config-bow-profile__tab-advanced">
+                
+                <sw-card-section divider="bottom">
+                    <template #default><h4>Schema Markup (SEO)</h4></template>
+                </sw-card-section>
+
+                <sw-alert variant="info" class="sw-cms-el-config-bow-profile__schema-info">
+                    <strong>Google ProfilePage Schema:</strong><br>
+                    Eine ProfilePage darf nur <strong>EINE Hauptperson</strong> pro Seite haben.<br>
+                    • <strong>ProfilePage:</strong> Nur für das Hauptprofil der Seite verwenden<br>
+                    • <strong>Person:</strong> Für zusätzliche Profile (Team-Mitglieder etc.)
+                </sw-alert>
+
+                <sw-single-select
+                    label="Schema Typ"
+                    v-model:value="element.config.schemaType.value"
+                    :options="[
+                        { value: 'none', label: 'Kein Schema' },
+                        { value: 'profilePage', label: 'ProfilePage (Hauptprofil - nur 1x pro Seite!)' },
+                        { value: 'person', label: 'Person (für zusätzliche Profile)' }
+                    ]">
+                </sw-single-select>
+
+                <sw-text-field
+                    v-if="element.config.schemaType.value !== 'none'"
+                    :label="$tc('sw-cms.elements.bowProfile.config.personIdentifierLabel')"
+                    v-model:value="element.config.personIdentifier.value"
+                    :placeholder="$tc('sw-cms.elements.bowProfile.config.personIdentifierPlaceholder')">
+                </sw-text-field>
+
+                <sw-card-section divider="top">
+                    <template #default><h4>Hover Effekte</h4></template>
+                </sw-card-section>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.hoverTransitionLabel')"
+                    v-model:value="element.config.hoverTransition.value"
+                    placeholder="0.3s">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.hoverScaleLabel')"
+                    v-model:value="element.config.hoverScale.value"
+                    placeholder="1.02">
+                </sw-text-field>
+
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowProfile.config.hoverShadowLabel')"
+                    v-model:value="element.config.hoverShadow.value"
+                    placeholder="0 8px 30px rgba(0, 0, 0, 0.12)">
+                </sw-text-field>
+
+            </sw-container>
+        </template>
+    </sw-tabs>
+
+    {# Media Modal #}
+    <sw-media-modal-v2
+        v-if="mediaModalIsOpen"
+        :initial-folder-id="element.config.media.value"
+        :entity-context="'cms_page'"
+        @modal-close="onCloseModal"
+        @media-modal-selection-change="onSelectionChanges">
+    </sw-media-modal-v2>
+</div>
+{% endblock %}

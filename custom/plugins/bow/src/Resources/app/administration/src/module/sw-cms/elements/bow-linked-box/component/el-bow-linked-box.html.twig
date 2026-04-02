@@ -1,0 +1,11 @@
+{% block sw_cms_element_bow_linked_box %}
+    <div class="sw-cms-el-bow-linked-box">
+        <div class="image">
+            <img :src="mediaUrl" />
+        </div>
+        <div class="content">
+            <div v-html="$sanitize(element.config.title.value)" />
+            <div v-html="$sanitize(element.config.content.value)" />
+        </div>
+    </div>
+{% endblock %}

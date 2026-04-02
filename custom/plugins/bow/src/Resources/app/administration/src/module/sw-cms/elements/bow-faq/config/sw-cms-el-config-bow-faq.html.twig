@@ -1,0 +1,366 @@
+<div class="sw-cms-el-config-bow-faq">
+    <sw-tabs 
+        class="sw-cms-el-config-bow-faq__tabs"
+        :small="true"
+        defaultItem="content">
+        
+        <template #default="{ active }">
+            <sw-tabs-item name="content" :activeTab="active" @click="activeTab = 'content'">
+                FAQ Einträge
+            </sw-tabs-item>
+            <sw-tabs-item name="styling" :activeTab="active" @click="activeTab = 'styling'">
+                Styling
+            </sw-tabs-item>
+            <sw-tabs-item name="colors" :activeTab="active" @click="activeTab = 'colors'">
+                Farben
+            </sw-tabs-item>
+            <sw-tabs-item name="advanced" :activeTab="active" @click="activeTab = 'advanced'">
+                Erweitert
+            </sw-tabs-item>
+        </template>
+        
+        <template #content="{ active }">
+            <!-- ==================== TAB: FAQ EINTRÄGE ==================== -->
+            <div v-show="activeTab === 'content'" class="sw-cms-el-config-bow-faq__tab-content">
+                
+                <!-- Google Schema Toggle -->
+                <sw-switch-field
+                    label="Google FAQ Schema aktivieren"
+                    helpText="Fügt strukturierte Daten für Google Search hinzu (FAQ Rich Results)"
+                    v-model:value="element.config.enableSchema.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-switch-field>
+                
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-switch-field
+                        label="Mehrere gleichzeitig öffnen"
+                        helpText="Erlaubt das Öffnen mehrerer FAQs gleichzeitig"
+                        v-model:value="element.config.allowMultiple.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-switch-field>
+                    
+                    <sw-switch-field
+                        label="Erste FAQ offen"
+                        helpText="Öffnet den ersten Eintrag beim Laden"
+                        v-model:value="element.config.firstOpen.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-switch-field>
+                </sw-container>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <!-- FAQ Items Header -->
+                <div class="sw-cms-el-config-bow-faq__items-header">
+                    <h4>FAQ Einträge ({{ faqItems.length }})</h4>
+                    <sw-button variant="ghost" size="small" @click="addFaqItem">
+                        <sw-icon name="regular-plus-xs" small></sw-icon>
+                        Neuer Eintrag
+                    </sw-button>
+                </div>
+                
+                <!-- FAQ Items List -->
+                <div class="sw-cms-el-config-bow-faq__items-list">
+                    <template v-for="(item, index) in faqItems" :key="'faq-item-' + index">
+                        <div class="sw-cms-el-config-bow-faq__item">
+                            <div class="sw-cms-el-config-bow-faq__item-header">
+                                <span class="sw-cms-el-config-bow-faq__item-number">FAQ {{ index + 1 }}</span>
+                                <div class="sw-cms-el-config-bow-faq__item-actions">
+                                    <sw-button variant="ghost" size="small" square :disabled="index === 0" @click="moveItem(index, -1)">
+                                        <sw-icon name="regular-chevron-up-xs" small></sw-icon>
+                                    </sw-button>
+                                    <sw-button variant="ghost" size="small" square :disabled="index === faqItems.length - 1" @click="moveItem(index, 1)">
+                                        <sw-icon name="regular-chevron-down-xs" small></sw-icon>
+                                    </sw-button>
+                                    <sw-button variant="ghost" size="small" square @click="removeFaqItem(index)">
+                                        <sw-icon name="regular-times-xs" small></sw-icon>
+                                    </sw-button>
+                                </div>
+                            </div>
+                            <sw-text-field
+                                label="Frage"
+                                :value="item.question"
+                                @update:value="updateItemQuestion(index, $event)">
+                            </sw-text-field>
+                            <sw-text-editor
+                                label="Antwort"
+                                :value="item.answer"
+                                :isInlineEdit="false"
+                                @update:value="updateItemAnswer(index, $event)">
+                            </sw-text-editor>
+                        </div>
+                    </template>
+                    
+                    <div v-if="faqItems.length === 0" class="sw-cms-el-config-bow-faq__empty">
+                        <p>Keine FAQ-Einträge vorhanden.</p>
+                        <sw-button variant="primary" size="small" @click="addFaqItem">
+                            Ersten Eintrag hinzufügen
+                        </sw-button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ==================== TAB: STYLING ==================== -->
+            <div v-show="activeTab === 'styling'" class="sw-cms-el-config-bow-faq__tab-content">
+                
+                <h4>Container</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-text-field
+                        label="Container Padding"
+                        placeholder="z.B. 20px oder 1rem"
+                        v-model:value="element.config.containerPadding.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                    
+                    <sw-text-field
+                        label="Container Border-Radius"
+                        placeholder="z.B. 16px"
+                        v-model:value="element.config.containerBorderRadius.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                </sw-container>
+                
+                <sw-text-field
+                    label="Abstand zwischen Items"
+                    placeholder="z.B. 12px"
+                    v-model:value="element.config.itemSpacing.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-text-field>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>FAQ Item</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-text-field
+                        label="Border-Radius"
+                        placeholder="z.B. 12px"
+                        v-model:value="element.config.itemBorderRadius.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                    
+                    <sw-text-field
+                        label="Border-Breite"
+                        placeholder="z.B. 1px"
+                        v-model:value="element.config.itemBorderWidth.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                </sw-container>
+                
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-text-field
+                        label="Shadow (geschlossen)"
+                        placeholder="z.B. 0 2px 8px rgba(0,0,0,0.04)"
+                        v-model:value="element.config.itemShadow.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                    
+                    <sw-text-field
+                        label="Shadow (offen)"
+                        placeholder="z.B. 0 4px 16px rgba(0,0,0,0.08)"
+                        v-model:value="element.config.itemShadowOpen.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                </sw-container>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>Frage</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-text-field
+                        label="Schriftgröße"
+                        placeholder="z.B. 1.1rem"
+                        v-model:value="element.config.questionFontSize.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                    
+                    <sw-single-select
+                        label="Schriftgewicht"
+                        :options="fontWeightOptions"
+                        v-model:value="element.config.questionFontWeight.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-single-select>
+                </sw-container>
+                
+                <sw-text-field
+                    label="Frage Padding"
+                    placeholder="z.B. 20px 24px"
+                    v-model:value="element.config.questionPadding.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-text-field>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>Antwort</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-text-field
+                        label="Schriftgröße"
+                        placeholder="z.B. 1rem"
+                        v-model:value="element.config.answerFontSize.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                    
+                    <sw-text-field
+                        label="Zeilenhöhe"
+                        placeholder="z.B. 1.7"
+                        v-model:value="element.config.answerLineHeight.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                </sw-container>
+                
+                <sw-text-field
+                    label="Antwort Padding"
+                    placeholder="z.B. 0 24px 20px 24px"
+                    v-model:value="element.config.answerPadding.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-text-field>
+            </div>
+            
+            <!-- ==================== TAB: FARBEN ==================== -->
+            <div v-show="activeTab === 'colors'" class="sw-cms-el-config-bow-faq__tab-content">
+                
+                <h4>Container</h4>
+                <sw-colorpicker
+                    label="Hintergrundfarbe"
+                    colorOutput="hex"
+                    v-model:value="element.config.containerBackgroundColor.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-colorpicker>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>FAQ Item</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-colorpicker
+                        label="Hintergrund (geschlossen)"
+                        colorOutput="hex"
+                        v-model:value="element.config.itemBackgroundColor.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                    
+                    <sw-colorpicker
+                        label="Hintergrund (offen)"
+                        colorOutput="hex"
+                        v-model:value="element.config.itemBackgroundColorOpen.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                </sw-container>
+                
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-colorpicker
+                        label="Border-Farbe"
+                        colorOutput="hex"
+                        v-model:value="element.config.itemBorderColor.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                    
+                    <sw-colorpicker
+                        label="Border-Farbe (hover)"
+                        colorOutput="hex"
+                        v-model:value="element.config.hoverBorderColor.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                </sw-container>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>Frage</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-colorpicker
+                        label="Textfarbe"
+                        colorOutput="hex"
+                        v-model:value="element.config.questionColor.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                    
+                    <sw-colorpicker
+                        label="Textfarbe (hover)"
+                        colorOutput="hex"
+                        v-model:value="element.config.questionColorHover.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                </sw-container>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>Antwort</h4>
+                <sw-colorpicker
+                    label="Textfarbe"
+                    colorOutput="hex"
+                    v-model:value="element.config.answerColor.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-colorpicker>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>Icon</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-colorpicker
+                        label="Icon-Farbe"
+                        colorOutput="hex"
+                        v-model:value="element.config.iconColor.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                    
+                    <sw-colorpicker
+                        label="Icon-Farbe (offen)"
+                        colorOutput="hex"
+                        v-model:value="element.config.iconColorOpen.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-colorpicker>
+                </sw-container>
+            </div>
+            
+            <!-- ==================== TAB: ERWEITERT ==================== -->
+            <div v-show="activeTab === 'advanced'" class="sw-cms-el-config-bow-faq__tab-content">
+                
+                <h4>Icon</h4>
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-single-select
+                        label="Icon-Typ"
+                        :options="iconTypeOptions"
+                        v-model:value="element.config.iconType.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-single-select>
+                    
+                    <sw-single-select
+                        label="Icon-Position"
+                        :options="iconPositionOptions"
+                        v-model:value="element.config.iconPosition.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-single-select>
+                </sw-container>
+                
+                <sw-text-field
+                    label="Icon-Größe"
+                    placeholder="z.B. 24px"
+                    v-model:value="element.config.iconSize.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-text-field>
+                
+                <hr class="sw-cms-el-config-bow-faq__divider">
+                
+                <h4>Animation</h4>
+                <sw-switch-field
+                    label="Animation aktivieren"
+                    v-model:value="element.config.animationEnabled.value"
+                    @update:value="$emit('element-update', element)">
+                </sw-switch-field>
+                
+                <sw-container columns="1fr 1fr" gap="16px">
+                    <sw-text-field
+                        label="Animation Dauer"
+                        placeholder="z.B. 300ms"
+                        v-model:value="element.config.animationDuration.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                    
+                    <sw-text-field
+                        label="Hover Transition"
+                        placeholder="z.B. 0.3s"
+                        v-model:value="element.config.hoverTransition.value"
+                        @update:value="$emit('element-update', element)">
+                    </sw-text-field>
+                </sw-container>
+            </div>
+        </template>
+    </sw-tabs>
+</div>

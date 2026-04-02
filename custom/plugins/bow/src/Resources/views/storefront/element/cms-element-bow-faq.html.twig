@@ -1,0 +1,358 @@
+{% block element_bow_faq %}
+{# BOW FAQ Element - Accordion mit Google FAQ Schema #}
+
+{% set config = element.config %}
+
+{# === Parse FAQ Items === #}
+{# Die Daten kommen vom BowFaqCmsElementResolver als Array #}
+{% set faqItems = element.data.faqItems|default([]) %}
+
+{# === Helper Macro für leere Strings === #}
+{% macro getValue(configValue, fallback) %}{{ configValue is defined and configValue is not null and configValue != '' ? configValue : fallback }}{% endmacro %}
+
+{# === Config Values === #}
+{% set enableSchema = config.enableSchema.value ?? true %}
+{% set allowMultiple = config.allowMultiple.value ?? false %}
+{% set firstOpen = config.firstOpen.value ?? false %}
+
+{# Container #}
+{% set containerBg = config.containerBackgroundColor.value|default('') %}
+{% set containerBg = containerBg != '' ? containerBg : 'transparent' %}
+{% set containerPadding = config.containerPadding.value|default('') %}
+{% set containerPadding = containerPadding != '' ? containerPadding : '0' %}
+{% set containerRadius = config.containerBorderRadius.value|default('') %}
+{% set containerRadius = containerRadius != '' ? containerRadius : '0' %}
+{% set itemSpacing = config.itemSpacing.value|default('') %}
+{% set itemSpacing = itemSpacing != '' ? itemSpacing : '12px' %}
+
+{# Item #}
+{% set itemBg = config.itemBackgroundColor.value|default('') %}
+{% set itemBg = itemBg != '' ? itemBg : '#ffffff' %}
+{% set itemBgOpen = config.itemBackgroundColorOpen.value|default('') %}
+{% set itemBgOpen = itemBgOpen != '' ? itemBgOpen : '#f8fafc' %}
+{% set itemBorderColor = config.itemBorderColor.value|default('') %}
+{% set itemBorderColor = itemBorderColor != '' ? itemBorderColor : '#e5e7eb' %}
+{% set itemBorderWidth = config.itemBorderWidth.value|default('') %}
+{% set itemBorderWidth = itemBorderWidth != '' ? itemBorderWidth : '1px' %}
+{% set itemRadius = config.itemBorderRadius.value|default('') %}
+{% set itemRadius = itemRadius != '' ? itemRadius : '12px' %}
+{% set itemShadow = config.itemShadow.value|default('') %}
+{% set itemShadow = itemShadow != '' ? itemShadow : '0 2px 8px rgba(0, 0, 0, 0.04)' %}
+{% set itemShadowOpen = config.itemShadowOpen.value|default('') %}
+{% set itemShadowOpen = itemShadowOpen != '' ? itemShadowOpen : '0 4px 16px rgba(0, 0, 0, 0.08)' %}
+
+{# Question #}
+{% set questionColor = config.questionColor.value|default('') %}
+{% set questionColor = questionColor != '' ? questionColor : '#1a1a1a' %}
+{% set questionColorHover = config.questionColorHover.value|default('') %}
+{% set questionColorHover = questionColorHover != '' ? questionColorHover : '#0a74da' %}
+{% set questionFontSize = config.questionFontSize.value|default('') %}
+{% set questionFontSize = questionFontSize != '' ? questionFontSize : '1.1rem' %}
+{% set questionFontWeight = config.questionFontWeight.value|default('') %}
+{% set questionFontWeight = questionFontWeight != '' ? questionFontWeight : '600' %}
+{% set questionPadding = config.questionPadding.value|default('') %}
+{% set questionPadding = questionPadding != '' ? questionPadding : '20px 24px' %}
+
+{# Answer #}
+{% set answerColor = config.answerColor.value|default('') %}
+{% set answerColor = answerColor != '' ? answerColor : '#4b5563' %}
+{% set answerFontSize = config.answerFontSize.value|default('') %}
+{% set answerFontSize = answerFontSize != '' ? answerFontSize : '1rem' %}
+{% set answerLineHeight = config.answerLineHeight.value|default('') %}
+{% set answerLineHeight = answerLineHeight != '' ? answerLineHeight : '1.7' %}
+{% set answerPadding = config.answerPadding.value|default('') %}
+{% set answerPadding = answerPadding != '' ? answerPadding : '0 24px 20px 24px' %}
+
+{# Icon #}
+{% set iconType = config.iconType.value|default('') %}
+{% set iconType = iconType != '' ? iconType : 'chevron' %}
+{% set iconColor = config.iconColor.value|default('') %}
+{% set iconColor = iconColor != '' ? iconColor : '#6b7280' %}
+{% set iconColorOpen = config.iconColorOpen.value|default('') %}
+{% set iconColorOpen = iconColorOpen != '' ? iconColorOpen : '#0a74da' %}
+{% set iconSize = config.iconSize.value|default('') %}
+{% set iconSize = iconSize != '' ? iconSize : '24px' %}
+{% set iconPosition = config.iconPosition.value|default('') %}
+{% set iconPosition = iconPosition != '' ? iconPosition : 'right' %}
+
+{# Hover & Animation #}
+{% set hoverBorderColor = config.hoverBorderColor.value|default('') %}
+{% set hoverBorderColor = hoverBorderColor != '' ? hoverBorderColor : '#0a74da' %}
+{% set hoverTransition = config.hoverTransition.value|default('') %}
+{% set hoverTransition = hoverTransition != '' ? hoverTransition : '0.3s' %}
+{% set animationEnabled = config.animationEnabled.value ?? true %}
+{% set animationDuration = config.animationDuration.value|default('') %}
+{% set animationDuration = animationDuration != '' ? animationDuration : '300ms' %}
+
+{# Unique ID #}
+{% set elementId = 'bow-faq-' ~ random() %}
+
+{# === Google FAQ Schema (JSON-LD) === #}
+{% if enableSchema and faqItems|length > 0 %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {% for item in faqItems %}
+        {
+            "@type": "Question",
+            "name": {{ item.question|json_encode|raw }},
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ item.answer|striptags|json_encode|raw }}
+            }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
+</script>
+{% endif %}
+
+<style>
+/* === BOW FAQ Element Styles === */
+#{{ elementId }} {
+    width: 100%;
+    max-width: 100%;
+    background: {{ containerBg }};
+    padding: {{ containerPadding }};
+    border-radius: {{ containerRadius }};
+}
+
+#{{ elementId }} .bow-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: {{ itemSpacing }};
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#{{ elementId }} .bow-faq__item {
+    width: 100%;
+    background: {{ itemBg }};
+    border: {{ itemBorderWidth }} solid {{ itemBorderColor }};
+    border-radius: {{ itemRadius }};
+    box-shadow: {{ itemShadow }};
+    overflow: hidden;
+    transition: border-color {{ hoverTransition }}, box-shadow {{ hoverTransition }}, background-color {{ hoverTransition }};
+}
+
+#{{ elementId }} .bow-faq__item:hover {
+    border-color: {{ hoverBorderColor }};
+}
+
+#{{ elementId }} .bow-faq__item.is--open {
+    background: {{ itemBgOpen }};
+    box-shadow: {{ itemShadowOpen }};
+}
+
+#{{ elementId }} .bow-faq__question {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    {% if iconPosition == 'left' %}
+    flex-direction: row-reverse;
+    {% endif %}
+    justify-content: space-between;
+    gap: 16px;
+    padding: {{ questionPadding }};
+    margin: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    transition: color {{ hoverTransition }};
+}
+
+#{{ elementId }} .bow-faq__question:hover .bow-faq__question-text {
+    color: {{ questionColorHover }};
+}
+
+#{{ elementId }} .bow-faq__question:focus {
+    outline: 2px solid {{ hoverBorderColor }};
+    outline-offset: -2px;
+}
+
+#{{ elementId }} .bow-faq__question-text {
+    flex: 1;
+    font-size: {{ questionFontSize }};
+    font-weight: {{ questionFontWeight }};
+    color: {{ questionColor }};
+    margin: 0;
+    transition: color {{ hoverTransition }};
+}
+
+#{{ elementId }} .bow-faq__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: {{ iconSize }};
+    height: {{ iconSize }};
+    min-width: {{ iconSize }};
+    color: {{ iconColor }};
+    transition: transform {{ animationDuration }}, color {{ hoverTransition }};
+    flex-shrink: 0;
+}
+
+#{{ elementId }} .bow-faq__item.is--open .bow-faq__icon {
+    color: {{ iconColorOpen }};
+    transform: rotate(180deg);
+}
+
+{% if iconType == 'plus' %}
+#{{ elementId }} .bow-faq__item.is--open .bow-faq__icon {
+    transform: rotate(45deg);
+}
+{% endif %}
+
+#{{ elementId }} .bow-faq__answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows {{ animationDuration }} ease;
+}
+
+#{{ elementId }} .bow-faq__item.is--open .bow-faq__answer {
+    grid-template-rows: 1fr;
+}
+
+#{{ elementId }} .bow-faq__answer-inner {
+    overflow: hidden;
+}
+
+#{{ elementId }} .bow-faq__answer-content {
+    padding: {{ answerPadding }};
+    font-size: {{ answerFontSize }};
+    line-height: {{ answerLineHeight }};
+    color: {{ answerColor }};
+}
+
+#{{ elementId }} .bow-faq__answer-content p {
+    margin: 0 0 1em;
+}
+
+#{{ elementId }} .bow-faq__answer-content p:last-child {
+    margin-bottom: 0;
+}
+
+#{{ elementId }} .bow-faq__answer-content a {
+    color: {{ hoverBorderColor }};
+    text-decoration: underline;
+}
+
+#{{ elementId }} .bow-faq__answer-content ul,
+#{{ elementId }} .bow-faq__answer-content ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+
+/* Icon SVGs */
+#{{ elementId }} .bow-faq__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsive */
+@media (max-width: 575px) {
+    #{{ elementId }} .bow-faq__question {
+        padding: 16px 18px;
+        gap: 12px;
+    }
+    
+    #{{ elementId }} .bow-faq__question-text {
+        font-size: calc({{ questionFontSize }} * 0.9);
+    }
+    
+    #{{ elementId }} .bow-faq__answer-content {
+        padding: 0 18px 16px 18px;
+        font-size: calc({{ answerFontSize }} * 0.95);
+    }
+}
+</style>
+
+<div id="{{ elementId }}" class="cms-element-bow-faq" data-bow-faq data-allow-multiple="{{ allowMultiple ? 'true' : 'false' }}">
+    {% if faqItems|length > 0 %}
+        <div class="bow-faq__list" role="list">
+            {% for item in faqItems %}
+                <div class="bow-faq__item{% if firstOpen and loop.first %} is--open{% endif %}" 
+                     role="listitem"
+                     data-faq-item>
+                    <button class="bow-faq__question"
+                            type="button"
+                            aria-expanded="{{ firstOpen and loop.first ? 'true' : 'false' }}"
+                            aria-controls="{{ elementId }}-answer-{{ loop.index }}">
+                        <span class="bow-faq__question-text">{{ item.question }}</span>
+                        <span class="bow-faq__icon" aria-hidden="true">
+                            {% if iconType == 'chevron' %}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            {% elseif iconType == 'plus' %}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            {% elseif iconType == 'arrow' %}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                            {% endif %}
+                        </span>
+                    </button>
+                    <div class="bow-faq__answer" 
+                         id="{{ elementId }}-answer-{{ loop.index }}"
+                         role="region">
+                        <div class="bow-faq__answer-inner">
+                            <div class="bow-faq__answer-content">
+                                {{ item.answer|raw }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bow-faq__empty">
+            <p>Keine FAQ-Einträge vorhanden.</p>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+(function() {
+    const container = document.getElementById('{{ elementId }}');
+    if (!container) return;
+    
+    const allowMultiple = container.dataset.allowMultiple === 'true';
+    const items = container.querySelectorAll('[data-faq-item]');
+    
+    items.forEach(item => {
+        const button = item.querySelector('.bow-faq__question');
+        if (!button) return;
+        
+        button.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is--open');
+            
+            // Close others if not allowMultiple
+            if (!allowMultiple && !isOpen) {
+                items.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('is--open');
+                        const otherButton = otherItem.querySelector('.bow-faq__question');
+                        if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            
+            // Toggle current
+            item.classList.toggle('is--open');
+            button.setAttribute('aria-expanded', item.classList.contains('is--open') ? 'true' : 'false');
+        });
+    });
+})();
+</script>
+
+{% endblock %}

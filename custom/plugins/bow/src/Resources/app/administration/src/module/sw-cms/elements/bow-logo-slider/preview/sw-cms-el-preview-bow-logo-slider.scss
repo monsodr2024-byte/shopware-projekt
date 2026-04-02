@@ -1,0 +1,55 @@
+.sw-cms-el-preview-bow-logo-slider {
+    position: relative;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 4px;
+
+    &__container {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__item {
+        width: 40px;
+        height: 25px;
+        background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+        border-radius: 3px;
+        opacity: 0.6;
+
+        &:nth-child(2),
+        &:nth-child(4) {
+            opacity: 0.8;
+        }
+
+        &:nth-child(3) {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 50%;
+        left: 8px;
+        right: 8px;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+
+    &__nav-btn {
+        width: 16px;
+        height: 16px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: #64748b;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+}

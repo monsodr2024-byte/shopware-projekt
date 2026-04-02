@@ -1,0 +1,354 @@
+body {
+  background-color: #fff;
+}
+
+
+header {
+  display: flex;
+  background: #ffffff;
+  padding: 15px 30px;
+ // border-bottom: 3px solid #f3f2f2;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 80px;
+    width: 100%;
+    //border-bottom: 3px solid #0610cd;
+  }
+
+  /* LEFT */
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    //margin-left: 60px;
+
+    .logo-text {
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 500;
+      color: #000;
+    }
+  }
+
+  /* CENTER */
+  .header-center {
+    display: flex;
+    gap: 30px;
+    align-items: flex-end;
+    a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 20px;
+    }
+  }
+
+  /* RIGHT */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-right: 150px;
+    .search {
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      width: 200px;
+    }
+    .icons {
+      display: flex;
+      gap: 15px;
+    }
+    .icons span {
+      margin-left: 20px;
+      cursor: pointer;
+    }
+  }
+}
+// 🔥 Бүх лого, тугны хэмжээг нэг болгох
+#adler {
+  height: 60px;   // 🔥 бүгдийг нэг хэмжээтэй болгоно
+  width: auto;
+  color: #000;
+}
+#flag{
+  height: 60px;   // 🔥 бүгдийг нэг хэмжээтэй болгоно
+  width: 6px;
+}   
+#adler1 {
+  height: 60px;   // 🔥 бүгдийг нэг хэмжээтэй болгоно
+  width: auto;
+  color: #000;
+}
+#flag1{
+  height: 60px;   // 🔥 бүгдийг нэг хэмжээтэй болгоно
+  width: 6px;
+}   
+//reches Menü
+#r{
+      display: flex;
+      justify-content: space-between;
+      align-content: right;
+      gap: 20px;
+          }
+    #l{
+      align-content: left;}
+
+
+// neue my-footer
+.my-footer {
+  background: #ffffff;
+  padding: 50px 60px;
+  color: #333;
+  margin-left: 105px;
+  margin-right: 105px;
+  // Div für Logo
+.footer-container {
+    display: flex;
+    align-items: center;
+    height: 90px;
+    margin-top: -30px;
+  }
+  /* LEFT */
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+   // margin-left: 80px;
+
+    .logo-text {
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 500;
+      color: #000;
+    }
+  }
+  .Rechte{
+    display: flex;
+    font-size: 13px;
+    color:#666;
+    gap: 210px;
+    
+  }
+  /* TOP */
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .footer-column {
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+     h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    } 
+
+    p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    a {
+      font-size: 14px;
+      color: #525252;
+      text-decoration: none;
+
+      &:hover {
+        color: black;
+      }
+    }
+  }
+
+  /* SOCIAL */
+  .socials {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    color: #1d1d1d;
+
+    &:hover {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  }
+
+  /* DIVIDER */
+  .footer-divider {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    height: 1px;
+    background: #ddd;
+  }
+
+  /* BOTTOM */
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  h5 {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #666;
+  } 
+ .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    span {
+      padding: 8px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      background: white;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  }
+}
+.cms-element-text {
+  border: 2px solid rgb(239, 240, 240);
+  height: 140px;
+  width: 450px;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  align-items: start;
+  justify-items: start;
+  box-shadow: 0 2px 4px #a6a6a6;
+}
+.cms-element-text:hover {
+  transition-duration: 0.8s;
+  box-shadow: 0 6px 18px #6d6d6d;
+}
+.bow-hero-slider-content {
+width: 50px;
+height: 50px;
+}
+#buttonBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  gap: 50px;
+  cursor: pointer;   
+}
+.sodoo{
+  display: flex;
+  width: 150px;
+  height: 70px;
+  border: 1px solid green;
+  background-color: #1d1d1d;
+  border-radius: 5px;
+  color: white;
+  align-items: center;
+  justify-content: center;
+  &:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    background-color: #a6a6a6;
+    transition-duration: 0.5s;
+  }
+}
+// Card with image, title, category, meta and price
+.custom-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+        width: 385px;
+        height: 600px;
+    .card-image img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 16px;
+    }
+
+    .card-category {
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .card-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 8px 0;
+    }
+
+    .card-meta {
+        font-size: 14px;
+        color: #666;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .card-footer {
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .price {
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .btn-details {
+        background: #0d3b66;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 4px;
+        text-decoration: none;
+    }
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    //background-color: #0d3b66;
+    margin-left: 120px;
+}
+.three-card-wrapper {
+    display: flex;
+    gap: 20px;
+
+    .card {
+        flex: 1;
+        padding: 20px;
+        background: #f5f5f5;
+        text-align: center;
+    }
+}
+
+.custom-hero-slider {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    row-gap: 100px;
+}
+.cms-block-background{
+  width: 100%;
+}

@@ -1,0 +1,37 @@
+.sw-cms-el-config-bow-profile {
+
+    .sw-cms-el-config-bow-profile__tab-content,
+    .sw-cms-el-config-bow-profile__tab-layout,
+    .sw-cms-el-config-bow-profile__tab-styling,
+    .sw-cms-el-config-bow-profile__tab-colors,
+    .sw-cms-el-config-bow-profile__tab-advanced {
+        padding: 16px 0;
+    }
+
+    .bow-profile-social-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .bow-profile-social-link-item {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+
+        &__platform {
+            flex: 0 0 140px;
+        }
+
+        &__url {
+            flex: 1;
+        }
+    }
+
+    h4 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #52667a;
+    }
+}

@@ -1,0 +1,52 @@
+{% block sw_cms_element_bow_profile %}
+<div class="sw-cms-el-bow-profile" :class="'layout--' + layoutType">
+    
+    {# Avatar Layout #}
+    <template v-if="layoutType === 'avatar'">
+        <div class="bow-profile__container bow-profile__container--avatar" :style="containerStyles">
+            <div class="bow-profile__avatar" :style="avatarStyles">
+                <img v-if="mediaUrl" :src="mediaUrl" :alt="personName" :style="{ objectPosition: imageFocusPoint }" />
+                <div v-else class="bow-profile__avatar-placeholder">
+                    <sw-icon name="regular-user" />
+                </div>
+            </div>
+            <div class="bow-profile__content">
+                <h3 class="bow-profile__name">{{ personName }}</h3>
+                <p class="bow-profile__role">{{ personDescription }}</p>
+                <p v-if="personBio" class="bow-profile__bio">{{ personBio }}</p>
+            </div>
+        </div>
+    </template>
+
+    {# Card Layout #}
+    <template v-else-if="layoutType === 'card'">
+        <div class="bow-profile__container bow-profile__container--card" :style="containerStyles">
+            <div class="bow-profile__image-wrapper" v-if="mediaUrl">
+                <img :src="mediaUrl" :alt="personName" class="bow-profile__image" :style="{ objectPosition: imageFocusPoint }" />
+            </div>
+            <div v-else class="bow-profile__image-placeholder">
+                <sw-icon name="regular-user" size="64" />
+            </div>
+            <div class="bow-profile__content">
+                <h3 class="bow-profile__name">{{ personName }}</h3>
+                <p class="bow-profile__role">{{ personDescription }}</p>
+                <p v-if="personBio" class="bow-profile__bio">{{ personBio }}</p>
+            </div>
+        </div>
+    </template>
+
+    {# Hero Layout #}
+    <template v-else-if="layoutType === 'hero'">
+        <div class="bow-profile__container bow-profile__container--hero" :style="[containerStyles, heroStyles]">
+            <div v-if="mediaUrl" class="bow-profile__hero-bg" :style="{ backgroundImage: 'url(' + mediaUrl + ')' }"></div>
+            <div class="bow-profile__overlay" :style="overlayStyles"></div>
+            <div class="bow-profile__content bow-profile__content--hero">
+                <h3 class="bow-profile__name">{{ personName }}</h3>
+                <p class="bow-profile__role">{{ personDescription }}</p>
+                <p v-if="personBio" class="bow-profile__bio">{{ personBio }}</p>
+            </div>
+        </div>
+    </template>
+
+</div>
+{% endblock %}

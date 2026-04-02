@@ -1,0 +1,10 @@
+{% block sw_cms_block_bow_stage_slider %}
+    <div class="sw-cms-block-bow-stage-slider">
+        <slot name="slider" />
+        <div class="boxes">
+            <slot name="boxLeft" />
+            <slot name="boxCenter" />
+            <slot name="boxRight" />
+        </div>
+    </div>
+{% endblock %}

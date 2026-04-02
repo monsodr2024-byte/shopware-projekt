@@ -1,0 +1,79 @@
+// =============================================================================
+// BOW Headline - Storefront Base Styles
+// =============================================================================
+// Die meisten Styles werden inline via Twig-Template generiert.
+// Diese SCSS-Datei enthält nur Basis-Fallback-Styles.
+// =============================================================================
+
+.cms-element-bow-headline {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    // Anchor offset for sticky headers
+    .bow-headline-anchor {
+        position: absolute;
+        top: -100px; // offset for sticky header
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    // Badge
+    .bow-headline-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 18px;
+        line-height: 1;
+
+        .icon {
+            flex-shrink: 0;
+        }
+    }
+
+    // Title - Tag defaults
+    .bow-headline-title {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+
+        &:is(h1) {
+            font-size: 2.5rem;
+        }
+
+        &:is(h2) {
+            font-size: 2rem;
+        }
+
+        &:is(h3) {
+            font-size: 1.75rem;
+        }
+
+        &:is(h4) {
+            font-size: 1.5rem;
+        }
+
+        &:is(h5) {
+            font-size: 1.25rem;
+        }
+
+        &:is(h6) {
+            font-size: 1rem;
+        }
+    }
+
+    // Subline
+    .bow-headline-subline {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    // Divider
+    .bow-headline-divider {
+        flex-shrink: 0;
+    }
+}
+
+// Block wrapper
+.cms-block-bow-headline {
+    width: 100%;
+}

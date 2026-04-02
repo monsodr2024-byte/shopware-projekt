@@ -1,0 +1,211 @@
+/**
+ * BOW Service Card - Storefront Styles
+ * 
+ * Verwendet CSS Custom Properties für flexible Konfiguration:
+ * --bow-card-bg, --bow-card-border, --bow-card-radius, etc.
+ */
+
+.cms-element-bow-service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bow-card-bg, #ffffff);
+    border: var(--bow-card-border-width, 1px) solid var(--bow-card-border, #e5e7eb);
+    border-radius: var(--bow-card-radius, 1rem);
+    box-shadow: var(--bow-card-shadow, 0 6px 18px rgba(0, 0, 0, 0.04));
+    padding: 1.25rem 1.25rem 2.4rem;
+    height: var(--bow-card-height, auto);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+    // Hover Effect
+    &:hover {
+        border-color: var(--bow-card-hover-border, #22d3ee);
+        box-shadow: var(--bow-card-hover-shadow, 0 6px 18px rgba(34, 211, 238, 0.15));
+        transform: translateY(-2px);
+    }
+
+    // === Icon Wrapper ===
+    &__icon-wrapper {
+        z-index: 1;
+    }
+
+    // Icon Position Variants
+    // Icon sitzt mittig auf der Border (halbe Icon-Größe nach oben/außen versetzt)
+    &--icon-top-left &__icon-wrapper {
+        position: absolute;
+        top: calc(var(--bow-icon-size, 4rem) / -2);
+        left: calc(var(--bow-icon-size, 4rem) / -2);
+    }
+
+    &--icon-top-right &__icon-wrapper {
+        position: absolute;
+        top: calc(var(--bow-icon-size, 4rem) / -2);
+        right: calc(var(--bow-icon-size, 4rem) / -2);
+    }
+
+    &--icon-inline &__icon-wrapper {
+        margin-bottom: 1rem;
+    }
+
+    // === Icon Box ===
+    &__icon {
+        width: var(--bow-icon-size, 4rem);
+        height: var(--bow-icon-size, 4rem);
+        border-radius: 1rem;
+        background: linear-gradient(to right bottom,
+                var(--bow-icon-gradient-start, #22d3ee),
+                var(--bow-icon-gradient-end, #8b5cf6));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--bow-icon-gradient-start, #22d3ee) 35%, transparent);
+    }
+
+    &__icon-emoji {
+        font-size: calc(var(--bow-icon-size, 4rem) * 0.4);
+        line-height: 1;
+    }
+
+    &__icon-lucide {
+        width: 55%;
+        height: 55%;
+        color: #fff;
+        stroke-width: 1.75;
+    }
+
+    &__icon-image {
+        width: 60%;
+        height: 60%;
+        object-fit: contain;
+    }
+
+    // === Content ===
+    &__content {
+        flex: 1;
+    }
+
+    // Content margin when icon is positioned absolute
+    &--icon-top-left &__content,
+    &--icon-top-right &__content {
+        margin-top: 3.5rem;
+    }
+
+    &__subtitle {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--bow-subtitle-color, #0f9ab1);
+        margin-bottom: 0.6rem;
+    }
+
+    &__title {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--bow-title-color, #0f172a);
+    }
+
+    &__text {
+        color: var(--bow-text-color, #64748b);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    // === Card Image ===
+    &__card-image {
+        width: 100%;
+        margin-bottom: 0.75rem;
+
+        img {
+            width: 100%;
+            border-radius: 0.5rem;
+            display: block;
+        }
+    }
+
+    // === Link ===
+    &__link {
+        margin-top: auto;
+        padding-top: 1rem;
+        text-align: center;
+        color: var(--bow-link-color, #369ec4);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        white-space: nowrap;
+    }
+
+    &:hover &__link {
+        color: var(--bow-card-hover-border, #22d3ee);
+    }
+
+    // === Button Style ===
+    &__button {
+        margin-top: auto;
+        padding-top: 0;
+        margin-top: 1rem;
+        text-align: center;
+        display: inline-block;
+        align-self: center;
+        padding: 0.45rem 1.4rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--bow-btn-text, #ffffff);
+        background: var(--bow-btn-bg, #0066cc);
+        border: 2px solid var(--bow-btn-border, #0066cc);
+        border-radius: var(--bow-btn-radius, 2rem);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+        cursor: pointer;
+    }
+
+    &:hover &__button {
+        background: var(--bow-btn-hover-bg, #0052a3);
+        border-color: var(--bow-btn-hover-bg, #0052a3);
+        text-decoration: none;
+    }
+
+    a#{&}__button,
+    a#{&}__link {
+        text-decoration: none !important;
+
+        &:hover {
+            text-decoration: none !important;
+        }
+    }
+}
+
+// === Dark Mode Support ===
+@media (prefers-color-scheme: dark) {
+    .cms-element-bow-service-card {
+        // Can be overridden via config
+    }
+}
+
+// === Responsive ===
+@media (max-width: 768px) {
+    .cms-element-bow-service-card {
+        padding: 1rem 1rem 2rem;
+
+        &--icon-top-left &__content,
+        &--icon-top-right &__content {
+            margin-top: 3rem;
+        }
+
+        &__icon {
+            width: calc(var(--bow-icon-size, 4rem) * 0.85);
+            height: calc(var(--bow-icon-size, 4rem) * 0.85);
+        }
+
+        &__title {
+            font-size: 1rem;
+        }
+
+        &__text {
+            font-size: 0.9rem;
+        }
+    }
+}

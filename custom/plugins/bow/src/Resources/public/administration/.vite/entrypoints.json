@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/bowcmselements/administration/",
+  "entryPoints": {
+    "bow-cms-elements": {
+      "css": [
+        "/bundles/bowcmselements/administration/assets/bow-cms-elements-B6O8ST8b.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/bowcmselements/administration/assets/bow-cms-elements-lIIibzrK.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

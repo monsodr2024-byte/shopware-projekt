@@ -1,0 +1,12 @@
+@import "custom_cms/bow-linked-box";
+@import "custom_cms/bow-linked-four-box";
+@import "custom_cms/bow-logo-slider";
+@import "custom_cms/bow-stage-slider";
+@import "custom_cms/bow-service-card";
+@import "custom_cms/bow-headline";
+@import "element/bow-hero-slider";
+
+// Smooth scrolling for anchor navigation
+html {
+    scroll-behavior: smooth;
+}

@@ -1,0 +1,50 @@
+<div class="sw-cms-el-config-card">
+
+<sw-media-upload-v2
+    label="Image"
+    :uploadTag="'cms-element-card-image'"
+    :source="previewSource"
+    @media-upload="onImageUpload"
+    @media-remove="onImageRemove">
+</sw-media-upload-v2>
+
+
+
+<sw-media-modal
+    v-if="mediaModalIsOpen"
+    @media-modal-selection-change="onSelectionChange"
+    @modal-close="onCloseModal">
+</sw-media-modal>
+
+
+    <sw-text-field
+        label="Title"
+        v-model="element.config.title.value">
+    </sw-text-field>
+
+    <sw-text-field
+        label="Category"
+        v-model="element.config.category.value">
+    </sw-text-field>
+
+    <sw-text-field
+        label="Date"
+        v-model="element.config.date.value">
+    </sw-text-field>
+
+    <sw-text-field
+        label="Location"
+        v-model="element.config.location.value">
+    </sw-text-field>
+
+    <sw-text-field
+        label="Duration"
+        v-model="element.config.duration.value">
+    </sw-text-field>
+
+    <sw-text-field
+        label="Price"
+        v-model="element.config.price.value">
+    </sw-text-field>
+
+</div>

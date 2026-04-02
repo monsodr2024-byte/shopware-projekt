@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/block/cms-block-text.html.twig' %}
+
+{% block block_text %}
+<div class="cms-block-bow-hero-slider">
+    {% block block_bow_hero_slider_slot %}
+        {% set element = block.slots.getSlot('hero-slider') %}
+        {% if element %}
+            {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' %}
+        {% endif %}
+    {% endblock %}
+</div>
+{% endblock %}

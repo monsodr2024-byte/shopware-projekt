@@ -1,0 +1,56 @@
+<div class="sw-cms-el-bow-logo-slider">
+    <div class="sw-cms-el-bow-logo-slider__container" :style="containerStyle">
+        
+        {# Empty State #}
+        <template v-if="!sliderItems || sliderItems.length === 0">
+            <div class="sw-cms-el-bow-logo-slider__placeholder">
+                <sw-icon name="regular-image" size="50px"></sw-icon>
+                <p>{{ $tc('sw-cms.elements.bowLogoSlider.placeholder') }}</p>
+            </div>
+        </template>
+        
+        {# Logo Grid/Slider Preview #}
+        <template v-else>
+            <div class="sw-cms-el-bow-logo-slider__grid" :style="gridStyle">
+                <template v-for="(item, index) in sliderItems" :key="index">
+                    <div 
+                        v-if="item"
+                        class="sw-cms-el-bow-logo-slider__item"
+                    >
+                        <img 
+                            v-if="item.media && item.media.url"
+                            :src="item.media.url" 
+                            :alt="item.media.translated ? item.media.translated.alt : ''"
+                            :style="logoStyle"
+                            class="sw-cms-el-bow-logo-slider__logo"
+                        >
+                        <img 
+                            v-else-if="item.mediaUrl"
+                            :src="item.mediaUrl" 
+                            :style="logoStyle"
+                            class="sw-cms-el-bow-logo-slider__logo"
+                        >
+                        <div v-else class="sw-cms-el-bow-logo-slider__item-placeholder">
+                            <sw-icon name="regular-image" size="30px"></sw-icon>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            
+            {# Navigation Preview #}
+            <div v-if="showNavigation" class="sw-cms-el-bow-logo-slider__navigation">
+                <button class="sw-cms-el-bow-logo-slider__nav-btn sw-cms-el-bow-logo-slider__nav-btn--prev">
+                    <sw-icon name="regular-chevron-left-s" size="20px"></sw-icon>
+                </button>
+                <button class="sw-cms-el-bow-logo-slider__nav-btn sw-cms-el-bow-logo-slider__nav-btn--next">
+                    <sw-icon name="regular-chevron-right-s" size="20px"></sw-icon>
+                </button>
+            </div>
+        </template>
+        
+        {# Mode Badge #}
+        <div class="sw-cms-el-bow-logo-slider__mode-badge">
+            {{ displayMode === 'static' ? 'Grid' : displayMode === 'carousel' ? 'Carousel' : 'Slider' }}
+        </div>
+    </div>
+</div>

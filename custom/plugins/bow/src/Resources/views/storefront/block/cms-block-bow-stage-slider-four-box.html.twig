@@ -1,0 +1,51 @@
+{% block block_bow_stage_slider %}
+    {% set element = block.slots.getSlot('slider') %}
+    {% set slideData = element.fieldConfig.elements.sliderItems.value %}
+
+    <div class="cms-element-{{ element.type }}">
+        <div class="bow-linked-title-slider">
+            <div class="bow-linked-title-slider-container" style="opacity: 0">
+                {% for image in element.data.sliderItems %}
+                    <div class="bow-linked-title-slider-item-container">
+                        <img
+                            class="slider-img"
+                            src="{{ image.media.url }}"
+                            alt="{{ (image.media.translated.alt ?: '') }}"
+                            title="{{ (image.media.translated.title ?: '') }}">
+                        <a class="overlay"
+                           {% if image.url %}href="{{ image.url }}"{% endif %}
+                            {% if image.newTab %}target="_blank" rel="noopener"{% endif %}>
+                            <div class="content container">
+                                <div class="slider-text">
+                                    {{ slideData[loop.index0].content.value|raw }}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="bow-stage-slider-boxes">
+                {% set element = block.slots.getSlot('boxFirst') %}
+                <div class="cms-element-bow-linked-four-box-container" data-cms-element-id="{{ element.id }}">
+                    {% sw_include "@Storefront/storefront/element/cms-element-bow-linked-box.html.twig" ignore missing %}
+                </div>
+
+                {% set element = block.slots.getSlot('boxSecond') %}
+                <div class="cms-element-bow-linked-four-box-container" data-cms-element-id="{{ element.id }}">
+                    {% sw_include "@Storefront/storefront/element/cms-element-bow-linked-box.html.twig" ignore missing %}
+                </div>
+
+                {% set element = block.slots.getSlot('boxThird') %}
+                <div class="cms-element-bow-linked-four-box-container" data-cms-element-id="{{ element.id }}">
+                    {% sw_include "@Storefront/storefront/element/cms-element-bow-linked-box.html.twig" ignore missing %}
+                </div>
+
+                {% set element = block.slots.getSlot('boxFourth') %}
+                <div class="cms-element-bow-linked-four-box-container" data-cms-element-id="{{ element.id }}">
+                    {% sw_include "@Storefront/storefront/element/cms-element-bow-linked-box.html.twig" ignore missing %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

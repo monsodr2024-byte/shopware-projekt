@@ -1,0 +1,22 @@
+.sw-cms-el-bow-linked-box {
+  display: flex;
+  background: #EEEEF0;
+
+  h3 {
+    text-transform: uppercase;
+  }
+
+  .image {
+    flex: 1 0 0;
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  .content {
+    flex: 2 0 0;
+    padding: 8px;
+    height: 100%;
+  }
+}

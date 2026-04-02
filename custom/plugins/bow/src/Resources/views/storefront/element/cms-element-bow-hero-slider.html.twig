@@ -1,0 +1,231 @@
+{% block element_bow_hero_slider %}
+{% set config = element.config %}
+{% set data = element.data %}
+
+{# Slides from Resolver or Config fallback #}
+{% set slidesRaw = data.slides|default(null) %}
+{% if slidesRaw is null or slidesRaw is empty %}
+    {# Fallback: Parse from config if resolver didn't provide data #}
+    {% set slidesJson = config.slides.value|default('[]') %}
+    {% if slidesJson is iterable %}
+        {% set slidesRaw = slidesJson %}
+    {% endif %}
+{% endif %}
+{% set slides = slidesRaw|default([]) %}
+{% set slideMedia = data.slideMedia|default({}) %}
+
+{% set sliderEnabled = config.sliderEnabled.value|default(true) and slides|length > 1 %}
+
+{# Global Styling #}
+{% set headlineColor = config.headlineColor.value|default('#1a1a1a') %}
+{% set headlineFontSize = config.headlineFontSize.value|default('48px') %}
+{% set headlineFontSizeMobile = config.headlineFontSizeMobile.value|default('32px') %}
+{% set animatedWordColor = config.animatedWordColor.value|default('#0066cc') %}
+{% set subheadlineColor = config.subheadlineColor.value|default('#666666') %}
+{% set subheadlineFontSize = config.subheadlineFontSize.value|default('16px') %}
+{% set descriptionColor = config.descriptionColor.value|default('#333333') %}
+{% set descriptionFontSize = config.descriptionFontSize.value|default('18px') %}
+{% set uspIconSize = config.uspIconSize.value|default('24px') %}
+{% set uspIconColor = config.uspIconColor.value|default('#0066cc') %}
+{% set uspTextColor = config.uspTextColor.value|default('#333333') %}
+{% set uspLayout = config.uspLayout.value|default('horizontal') %}
+{% set listIconColor = config.listIconColor.value|default('#0066cc') %}
+{% set listTextColor = config.listTextColor.value|default('#333333') %}
+{% set buttonPrimaryBg = config.buttonPrimaryBg.value|default('#0066cc') %}
+{% set buttonPrimaryColor = config.buttonPrimaryColor.value|default('#ffffff') %}
+{% set buttonPrimaryHoverBg = config.buttonPrimaryHoverBg.value|default('#0052a3') %}
+{% set buttonSecondaryBorder = config.buttonSecondaryBorder.value|default('#0066cc') %}
+{% set buttonSecondaryColor = config.buttonSecondaryColor.value|default('#0066cc') %}
+{% set buttonBorderRadius = config.buttonBorderRadius.value|default('4px') %}
+
+{# Slider Settings #}
+{% set autoplay = config.autoplay.value|default(false) %}
+{% set autoplaySpeed = config.autoplaySpeed.value|default(5000) %}
+{% set showNavigation = config.showNavigation.value|default(true) %}
+{% set showPagination = config.showPagination.value|default(true) %}
+{% set loop = config.loop.value|default(true) %}
+{% set transitionEffect = config.transitionEffect.value|default('fade') %}
+{% set transitionSpeed = config.transitionSpeed.value|default(500) %}
+
+<div class="bow-hero-slider {{ sliderEnabled ? 'bow-hero-slider--has-slider' : 'bow-hero-slider--single' }}"
+     data-bow-hero-slider="true"
+     data-slider-enabled="{{ sliderEnabled ? 'true' : 'false' }}"
+     data-autoplay="{{ autoplay ? 'true' : 'false' }}"
+     data-autoplay-speed="{{ autoplaySpeed }}"
+     data-loop="{{ loop ? 'true' : 'false' }}"
+     data-transition="{{ transitionEffect }}"
+     data-transition-speed="{{ transitionSpeed }}"
+     style="
+        --bow-hero-headline-color: {{ headlineColor }};
+        --bow-hero-headline-size: {{ headlineFontSize }};
+        --bow-hero-headline-size-mobile: {{ headlineFontSizeMobile }};
+        --bow-hero-animated-color: {{ animatedWordColor }};
+        --bow-hero-subheadline-color: {{ subheadlineColor }};
+        --bow-hero-subheadline-size: {{ subheadlineFontSize }};
+        --bow-hero-description-color: {{ descriptionColor }};
+        --bow-hero-description-size: {{ descriptionFontSize }};
+        --bow-hero-usp-icon-size: {{ uspIconSize }};
+        --bow-hero-usp-icon-color: {{ uspIconColor }};
+        --bow-hero-usp-text-color: {{ uspTextColor }};
+        --bow-hero-list-icon-color: {{ listIconColor }};
+        --bow-hero-list-text-color: {{ listTextColor }};
+        --bow-hero-btn-primary-bg: {{ buttonPrimaryBg }};
+        --bow-hero-btn-primary-color: {{ buttonPrimaryColor }};
+        --bow-hero-btn-primary-hover-bg: {{ buttonPrimaryHoverBg }};
+        --bow-hero-btn-secondary-border: {{ buttonSecondaryBorder }};
+        --bow-hero-btn-secondary-color: {{ buttonSecondaryColor }};
+        --bow-hero-btn-radius: {{ buttonBorderRadius }};
+        --bow-hero-transition-speed: {{ transitionSpeed }}ms;
+     ">
+
+    <div class="bow-hero-slider__wrapper">
+        {% for slide in slides %}
+        {% set slideIndex = loop.index0 %}
+        {% set headlineTag = slide.headlineTag|default('h1') %}
+        {% set layout = slide.layout|default('centered') %}
+        {% set contentAlignment = slide.contentAlignment|default('center') %}
+        {% set verticalAlignment = slide.verticalAlignment|default('center') %}
+        {% set minHeight = slide.minHeight|default('500px') %}
+        {% set backgroundType = slide.backgroundType|default('color') %}
+        
+        {# Background Media from Resolver #}
+        {% set backgroundMedia = null %}
+        {% if data.slideMedia is defined and data.slideMedia[slideIndex] is defined %}
+            {% set backgroundMedia = data.slideMedia[slideIndex] %}
+        {% endif %}
+
+        <div class="bow-hero-slider__slide {{ loop.first ? 'is-active' : '' }} bow-hero-slider__slide--{{ layout }}"
+             data-slide-index="{{ slideIndex }}"
+             style="
+                min-height: {{ minHeight }};
+                {% if backgroundType == 'color' and slide.backgroundColor %}
+                    background-color: {{ slide.backgroundColor }};
+                {% elseif backgroundType == 'gradient' and slide.backgroundGradient %}
+                    background: {{ slide.backgroundGradient }};
+                {% endif %}
+             ">
+
+            {# Background Image #}
+            {% if backgroundType == 'image' and backgroundMedia %}
+            <div class="bow-hero-slider__bg" 
+                 style="background-image: url('{{ backgroundMedia.url }}');">
+            </div>
+            {% endif %}
+
+            {# Background Video #}
+            {% if backgroundType == 'video' and slide.backgroundVideoUrl %}
+            <video class="bow-hero-slider__video" autoplay muted loop playsinline>
+                <source src="{{ slide.backgroundVideoUrl }}" type="video/mp4">
+            </video>
+            {% endif %}
+
+            {# Overlay #}
+            {% if slide.overlayEnabled|default(false) %}
+            <div class="bow-hero-slider__overlay" style="background-color: {{ slide.overlayColor|default('rgba(0,0,0,0.3)') }};"></div>
+            {% endif %}
+
+            {# Content Container #}
+            <div class="bow-hero-slider__content bow-hero-slider__content--{{ contentAlignment }}"
+                 style="justify-content: {{ verticalAlignment == 'top' ? 'flex-start' : (verticalAlignment == 'bottom' ? 'flex-end' : 'center') }};">
+                
+                <div class="bow-hero-slider__inner">
+                    {# Subheadline #}
+                    {% if slide.subheadline %}
+                    <div class="bow-hero-slider__subheadline">{{ slide.subheadline }}</div>
+                    {% endif %}
+
+                    {# Headline with Animation #}
+                    <{{ headlineTag }} class="bow-hero-slider__headline">
+                        <span class="bow-hero-slider__headline-static">{{ slide.headline|default('') }}</span>
+                        {% if slide.animatedWords %}
+                        {% set words = slide.animatedWords|split(',') %}
+                        <span class="bow-hero-slider__animated-wrapper"
+                              data-animation="{{ slide.animationType|default('typewriter') }}"
+                              data-speed="{{ slide.animationSpeed|default(100) }}"
+                              data-words="{{ slide.animatedWords }}">
+                            {% for word in words %}
+                            <span class="bow-hero-slider__animated-word {{ loop.first ? 'is-active' : '' }}">{{ word|trim }}</span>
+                            {% endfor %}
+                        </span>
+                        {% endif %}
+                    </{{ headlineTag }}>
+
+                    {# Description #}
+                    {% if slide.description %}
+                    <div class="bow-hero-slider__description">{{ slide.description|raw }}</div>
+                    {% endif %}
+
+                    {# USPs #}
+                    {% if slide.usps is defined and slide.usps|length > 0 %}
+                    <div class="bow-hero-slider__usps bow-hero-slider__usps--{{ uspLayout }}">
+                        {% for usp in slide.usps %}
+                        <div class="bow-hero-slider__usp">
+                            <span class="bow-hero-slider__usp-icon">
+                                {% sw_include '@BowCmsElements/storefront/element/bow-hero-slider/icons/' ~ (usp.icon|default('check')) ~ '.html.twig' ignore missing %}
+                            </span>
+                            <span class="bow-hero-slider__usp-text">{{ usp.text }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {# List #}
+                    {% if slide.listItems is defined and slide.listItems|length > 0 %}
+                    {% set listStyle = slide.listStyle|default('check') %}
+                    <ul class="bow-hero-slider__list bow-hero-slider__list--{{ listStyle }}">
+                        {% for item in slide.listItems %}
+                        <li>{{ item.text }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {# Buttons #}
+                    {% if slide.buttons is defined and slide.buttons|length > 0 %}
+                    <div class="bow-hero-slider__buttons">
+                        {% for btn in slide.buttons %}
+                        <a href="{{ btn.url|default('#') }}" 
+                           class="bow-hero-slider__button bow-hero-slider__button--{{ btn.variant|default('primary') }}"
+                           {{ btn.newTab|default(false) ? 'target="_blank" rel="noopener noreferrer"' : '' }}>
+                            {{ btn.text|default('Button') }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {# Trust Badge #}
+                    {% if slide.trustBadgeEnabled|default(false) %}
+                    <div class="bow-hero-slider__trust">
+                        <span class="bow-hero-slider__trust-stars">★★★★★</span>
+                        <span class="bow-hero-slider__trust-rating">{{ slide.trustRating|default('4.9') }}/5</span>
+                        <span class="bow-hero-slider__trust-count">({{ slide.trustCount|default('200+') }} {{ slide.trustText|default('Bewertungen') }})</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {# Navigation Arrows #}
+    {% if sliderEnabled and showNavigation %}
+    <button class="bow-hero-slider__nav bow-hero-slider__nav--prev" aria-label="Vorheriger Slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="bow-hero-slider__nav bow-hero-slider__nav--next" aria-label="Nächster Slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    {% endif %}
+
+    {# Pagination Dots #}
+    {% if sliderEnabled and showPagination %}
+    <div class="bow-hero-slider__pagination">
+        {% for slide in slides %}
+        <button class="bow-hero-slider__dot {{ loop.first ? 'is-active' : '' }}" 
+                data-slide="{{ loop.index0 }}"
+                aria-label="Zu Slide {{ loop.index }}"></button>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

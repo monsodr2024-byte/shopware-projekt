@@ -1,0 +1,41 @@
+{% block block_bow_service_cards_grid %}
+<div class="cms-block-bow-service-cards-grid">
+    <div class="bow-service-cards-grid-row row">
+        {% block block_bow_service_cards_grid_slot_card1 %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                {% set element = block.slots.getSlot('card1') %}
+                {% if element %}
+                    {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { element: element } %}
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% block block_bow_service_cards_grid_slot_card2 %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                {% set element = block.slots.getSlot('card2') %}
+                {% if element %}
+                    {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { element: element } %}
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% block block_bow_service_cards_grid_slot_card3 %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                {% set element = block.slots.getSlot('card3') %}
+                {% if element %}
+                    {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { element: element } %}
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% block block_bow_service_cards_grid_slot_card4 %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                {% set element = block.slots.getSlot('card4') %}
+                {% if element %}
+                    {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { element: element } %}
+                {% endif %}
+            </div>
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}

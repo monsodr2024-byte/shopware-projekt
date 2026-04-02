@@ -1,0 +1,87 @@
+.cms-element-bow-linked-four-box-container {
+  flex: 0 0 100%;
+  padding: 8px 16px;
+  overflow: hidden;
+
+  .cms-element-bow-linked-box, a:not([href]):not([tabindex]).cms-element-bow-linked-box {
+    color: #2c2c2c;
+    text-decoration: none;
+  }
+  .cms-element-bow-linked-box {
+    display: flex;
+    padding: 16px 16px 16px 0;
+    align-items: center;
+
+    background: #fff;
+
+    .cms-element-bow-linked-box-icon {
+      display: flex;
+      min-height: 64px;
+      flex: 0 0 128px;
+
+      justify-content: center;
+      align-items: center;
+
+      img {
+        transition: width .2s ease-in-out;
+        width: 48px;
+        margin: auto;
+      }
+    }
+
+    .cms-element-bow-linked-box-text {
+      margin-top: 8px;
+    }
+
+    .cms-element-bow-linked-box-text-title {
+      h1, h2, h3, h4, h5 {
+        font-size: 1.2rem;
+        color:#fff;
+      }
+    }
+
+    .cms-element-bow-linked-box-text-content {
+      opacity: 0;
+      max-height: 0;
+
+      transition: all .4s ease-in-out;
+    }
+
+    &:hover {
+      .cms-element-bow-linked-box-icon {
+        img {
+          width: 92px;
+        }
+      }
+
+      .cms-element-bow-linked-box-text-content {
+        opacity: unset;
+        max-height: 252px;
+      }
+    }
+  }
+}
+
+
+@media screen and (min-width: 1081px) {
+  .cms-element-bow-linked-four-box-container {
+    flex: 0 0 25%;
+    padding: 0 16px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .cms-element-bow-linked-four-box-container {
+    flex: 0 0 25%;
+  }
+}
+
+@media screen and (min-width: 1700px) {
+  .cms-element-bow-linked-four-box-container .cms-element-bow-linked-box .cms-element-bow-linked-box-text-title {
+    h1, h2, h3, h4, h5 {
+      font-size: 1.5rem;
+      color:#fff;
+
+    }
+  }
+}

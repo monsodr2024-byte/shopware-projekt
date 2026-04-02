@@ -1,0 +1,83 @@
+{% block element_bow_service_card %}
+<div class="sw-cms-el-bow-service-card" :style="cardStyle">
+    
+    {# Icon #}
+    <div v-if="showIcon" 
+         class="sw-cms-el-bow-service-card__icon-wrapper" 
+         :style="iconWrapperStyle">
+        <div class="sw-cms-el-bow-service-card__icon" :style="iconStyle">
+            {# Emoji Icon #}
+            <span v-if="element.config.iconType.value === 'emoji'" 
+                  style="font-size: 1.5rem;">
+                {{ element.config.iconEmoji.value }}
+            </span>
+            
+            {# Lucide Icon #}
+            <span v-else-if="element.config.iconType.value === 'lucide'"
+                  class="sw-cms-el-bow-service-card__lucide-icon"
+                  v-html="lucideIconSvg">
+            </span>
+            
+            {# Image Icon #}
+            <img v-else-if="element.config.iconType.value === 'image' && iconMediaUrl"
+                 :src="iconMediaUrl"
+                 style="width: 60%; height: 60%; object-fit: contain;"
+                 alt="Icon">
+                 
+            {# Fallback #}
+            <span v-else style="font-size: 1.5rem;">📊</span>
+        </div>
+    </div>
+    
+    {# Content #}
+    <div class="sw-cms-el-bow-service-card__content" 
+         :style="{ marginTop: showIcon && (element.config.iconPosition.value === 'top-left' || element.config.iconPosition.value === 'top-right') ? '3.5rem' : '0' }">
+        
+        {# Card Image: above-title #}
+        <div v-if="cardImageUrl && cardImagePosition === 'above-title'" class="sw-cms-el-bow-service-card__card-image">
+            <img :src="cardImageUrl" :style="cardImageStyle" alt="Card Image">
+        </div>
+
+        {# Subtitle #}
+        <div v-if="element.config.subtitle.value" 
+             class="sw-cms-el-bow-service-card__subtitle"
+             :style="{ color: element.config.subtitleColor.value }">
+            {{ element.config.subtitle.value }}
+        </div>
+        
+        {# Title #}
+        <h3 class="sw-cms-el-bow-service-card__title"
+            :style="{ color: element.config.titleColor.value }">
+            {{ element.config.title.value }}
+        </h3>
+
+        {# Card Image: between-title-text #}
+        <div v-if="cardImageUrl && cardImagePosition === 'between-title-text'" class="sw-cms-el-bow-service-card__card-image">
+            <img :src="cardImageUrl" :style="cardImageStyle" alt="Card Image">
+        </div>
+        
+        {# Text #}
+        <p class="sw-cms-el-bow-service-card__text"
+           :style="{ color: element.config.textColor.value }">
+            {{ element.config.content.value }}
+        </p>
+
+        {# Card Image: below-text #}
+        <div v-if="cardImageUrl && cardImagePosition === 'below-text'" class="sw-cms-el-bow-service-card__card-image">
+            <img :src="cardImageUrl" :style="cardImageStyle" alt="Card Image">
+        </div>
+    </div>
+    
+    {# Link or Button #}
+    <div v-if="hasLink && isButtonStyle" 
+         class="sw-cms-el-bow-service-card__button"
+         :style="buttonStyle">
+        {{ element.config.linkText.value }}
+    </div>
+    <div v-else-if="hasLink" 
+         class="sw-cms-el-bow-service-card__link"
+         :style="{ color: element.config.linkColor?.value || '#369ec4' }">
+        {{ element.config.linkText.value }}
+    </div>
+</div>
+{% endblock %}

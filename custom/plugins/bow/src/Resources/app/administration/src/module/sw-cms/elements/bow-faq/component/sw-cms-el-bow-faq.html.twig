@@ -1,0 +1,22 @@
+<div class="sw-cms-el-bow-faq" :style="styles">
+    <div class="sw-cms-el-bow-faq__container">
+        <div v-for="(item, index) in faqItems" 
+             :key="index" 
+             class="sw-cms-el-bow-faq__item">
+            <div class="sw-cms-el-bow-faq__question">
+                <span class="sw-cms-el-bow-faq__question-text">{{ item.question }}</span>
+                <span class="sw-cms-el-bow-faq__icon">
+                    <sw-icon name="regular-chevron-down-xs" size="20px"></sw-icon>
+                </span>
+            </div>
+            <div class="sw-cms-el-bow-faq__answer">
+                <p>{{ item.answer }}</p>
+            </div>
+        </div>
+        
+        <div v-if="faqItems.length === 0" class="sw-cms-el-bow-faq__empty">
+            <sw-icon name="regular-question-circle" size="32px"></sw-icon>
+            <p>Keine FAQ-Einträge vorhanden. Fügen Sie Fragen und Antworten in der Konfiguration hinzu.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,555 @@
+<div class="sw-cms-el-config-bow-hero-slider">
+    
+    {# Slide Selector Bar #}
+    <div class="bow-hero-slider-config__slide-bar">
+        <div class="bow-hero-slider-config__slides-list">
+            <div v-for="(slide, index) in slides" 
+                 :key="slide.id"
+                 class="bow-hero-slider-config__slide-tab"
+                 :class="{ 'is-active': activeSlideIndex === index }"
+                 @click="selectSlide(index)">
+                <span class="bow-hero-slider-config__slide-number">{{ index + 1 }}</span>
+                <span class="bow-hero-slider-config__slide-title">{{ slide.headline || 'Slide ' + (index + 1) }}</span>
+                <div class="bow-hero-slider-config__slide-actions">
+                    <sw-icon name="regular-chevron-up-s" size="12" @click.stop="moveSlide(index, -1)" v-if="index > 0" />
+                    <sw-icon name="regular-chevron-down-s" size="12" @click.stop="moveSlide(index, 1)" v-if="index < slides.length - 1" />
+                    <sw-icon name="regular-copy" size="12" @click.stop="duplicateSlide(index)" />
+                    <sw-icon name="regular-trash" size="12" @click.stop="removeSlide(index)" v-if="slides.length > 1" />
+                </div>
+            </div>
+        </div>
+        <sw-button variant="ghost" size="small" @click="addSlide">
+            <sw-icon name="regular-plus" size="12" /> Slide hinzufügen
+        </sw-button>
+    </div>
+
+    {# Main Tabs #}
+    <sw-tabs default-item="content" :small="true">
+        <template #default="{ active }">
+            <sw-tabs-item name="content" :activeTab="active" @click="activeTab = 'content'">Inhalt</sw-tabs-item>
+            <sw-tabs-item name="usps" :activeTab="active" @click="activeTab = 'usps'">USPs & Liste</sw-tabs-item>
+            <sw-tabs-item name="buttons" :activeTab="active" @click="activeTab = 'buttons'">Buttons</sw-tabs-item>
+            <sw-tabs-item name="background" :activeTab="active" @click="activeTab = 'background'">Hintergrund</sw-tabs-item>
+            <sw-tabs-item name="styling" :activeTab="active" @click="activeTab = 'styling'">Styling</sw-tabs-item>
+            <sw-tabs-item name="slider" :activeTab="active" @click="activeTab = 'slider'">Slider</sw-tabs-item>
+        </template>
+
+        <template #content="{ active }">
+            {# === TAB: Content === #}
+            <div v-show="activeTab === 'content'" class="sw-cms-el-config-bow-hero-slider__tab-content">
+                
+                <sw-text-field
+                    label="Subheadline"
+                    :value="currentSlide.subheadline"
+                    @update:value="updateSlideProperty('subheadline', $event)"
+                    placeholder="z.B. Willkommen bei...">
+                </sw-text-field>
+
+                <sw-text-field
+                    label="Hauptüberschrift"
+                    :value="currentSlide.headline"
+                    @update:value="updateSlideProperty('headline', $event)"
+                    placeholder="Ihre Hauptüberschrift">
+                </sw-text-field>
+
+                <sw-single-select
+                    label="HTML-Tag"
+                    :value="currentSlide.headlineTag"
+                    @update:value="updateSlideProperty('headlineTag', $event)"
+                    :options="headlineTagOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <sw-text-field
+                    label="Animierte Wörter (kommagetrennt)"
+                    :value="currentSlide.animatedWords"
+                    @update:value="updateSlideProperty('animatedWords', $event)"
+                    placeholder="Qualität, Service, Innovation"
+                    help-text="Diese Wörter werden nacheinander animiert eingeblendet">
+                </sw-text-field>
+
+                <sw-single-select
+                    label="Animations-Typ"
+                    :value="currentSlide.animationType"
+                    @update:value="updateSlideProperty('animationType', $event)"
+                    :options="animationTypeOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <sw-number-field
+                    v-if="currentSlide.animationType !== 'none'"
+                    label="Animations-Geschwindigkeit (ms)"
+                    :value="currentSlide.animationSpeed"
+                    @update:value="updateSlideProperty('animationSpeed', $event)"
+                    :min="50"
+                    :max="500"
+                    :step="10">
+                </sw-number-field>
+
+                <sw-text-editor
+                    label="Beschreibungstext"
+                    :value="currentSlide.description"
+                    :is-inline-edit="false"
+                    @update:value="updateSlideProperty('description', $event)">
+                </sw-text-editor>
+
+                <sw-switch-field
+                    label="Trust Badge anzeigen"
+                    :value="currentSlide.trustBadgeEnabled"
+                    @update:value="updateSlideProperty('trustBadgeEnabled', $event)">
+                </sw-switch-field>
+
+                <template v-if="currentSlide.trustBadgeEnabled">
+                    <sw-text-field
+                        label="Bewertung"
+                        :value="currentSlide.trustRating"
+                        @update:value="updateSlideProperty('trustRating', $event)"
+                        placeholder="4.9">
+                    </sw-text-field>
+                    <sw-text-field
+                        label="Anzahl"
+                        :value="currentSlide.trustCount"
+                        @update:value="updateSlideProperty('trustCount', $event)"
+                        placeholder="200+">
+                    </sw-text-field>
+                    <sw-text-field
+                        label="Text"
+                        :value="currentSlide.trustText"
+                        @update:value="updateSlideProperty('trustText', $event)"
+                        placeholder="Bewertungen">
+                    </sw-text-field>
+                </template>
+            </div>
+
+            {# === TAB: USPs === #}
+            <div v-show="activeTab === 'usps'" class="sw-cms-el-config-bow-hero-slider__tab-content">
+                
+                <div class="bow-hero-slider-config__section">
+                    <div class="bow-hero-slider-config__section-header">
+                        <h4>USPs</h4>
+                        <sw-button variant="ghost" size="small" @click="addUsp">
+                            <sw-icon name="regular-plus" size="12" /> USP hinzufügen
+                        </sw-button>
+                    </div>
+
+                    <div v-if="currentSlide.usps && currentSlide.usps.length" class="bow-hero-slider-config__usps-list">
+                        <div v-for="(usp, index) in currentSlide.usps" :key="usp.id" class="bow-hero-slider-config__usp-item">
+                            <sw-single-select
+                                label="Icon"
+                                :value="usp.icon"
+                                @update:value="updateUsp(index, 'icon', $event)"
+                                :options="lucideIconOptions"
+                                value-property="value"
+                                label-property="label"
+                                class="bow-hero-slider-config__usp-icon-select">
+                            </sw-single-select>
+                            <sw-text-field
+                                label="Text"
+                                :value="usp.text"
+                                @update:value="updateUsp(index, 'text', $event)"
+                                class="bow-hero-slider-config__usp-text">
+                            </sw-text-field>
+                            <sw-button variant="ghost" size="small" @click="removeUsp(index)" class="bow-hero-slider-config__usp-remove">
+                                <sw-icon name="regular-trash" size="16" />
+                            </sw-button>
+                        </div>
+                    </div>
+                    <p v-else class="bow-hero-slider-config__empty-hint">Noch keine USPs hinzugefügt</p>
+                </div>
+
+                <sw-single-select
+                    label="USP Layout"
+                    v-model:value="element.config.uspLayout.value"
+                    :options="uspLayoutOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <div class="bow-hero-slider-config__section">
+                    <div class="bow-hero-slider-config__section-header">
+                        <h4>Liste</h4>
+                        <sw-button variant="ghost" size="small" @click="addListItem">
+                            <sw-icon name="regular-plus" size="12" /> Listenpunkt hinzufügen
+                        </sw-button>
+                    </div>
+
+                    <sw-single-select
+                        label="Listen-Stil"
+                        :value="currentSlide.listStyle"
+                        @update:value="updateSlideProperty('listStyle', $event)"
+                        :options="listStyleOptions"
+                        value-property="value"
+                        label-property="label">
+                    </sw-single-select>
+
+                    <div v-if="currentSlide.listItems && currentSlide.listItems.length" class="bow-hero-slider-config__list-items">
+                        <div v-for="(item, index) in currentSlide.listItems" :key="item.id" class="bow-hero-slider-config__list-item">
+                            <sw-text-field
+                                :value="item.text"
+                                @update:value="updateListItem(index, $event)"
+                                placeholder="Listenpunkt">
+                            </sw-text-field>
+                            <sw-button variant="ghost" size="small" @click="removeListItem(index)">
+                                <sw-icon name="regular-trash" size="16" />
+                            </sw-button>
+                        </div>
+                    </div>
+                    <p v-else class="bow-hero-slider-config__empty-hint">Noch keine Listenpunkte hinzugefügt</p>
+                </div>
+            </div>
+
+            {# === TAB: Buttons === #}
+            <div v-show="activeTab === 'buttons'" class="sw-cms-el-config-bow-hero-slider__tab-content">
+                
+                <div class="bow-hero-slider-config__section">
+                    <div class="bow-hero-slider-config__section-header">
+                        <h4>Buttons</h4>
+                        <sw-button variant="ghost" size="small" @click="addButton">
+                            <sw-icon name="regular-plus" size="12" /> Button hinzufügen
+                        </sw-button>
+                    </div>
+
+                    <div v-if="currentSlide.buttons && currentSlide.buttons.length" class="bow-hero-slider-config__buttons-list">
+                        <div v-for="(btn, index) in currentSlide.buttons" :key="btn.id" class="bow-hero-slider-config__button-item">
+                            <sw-text-field
+                                label="Button Text"
+                                :value="btn.text"
+                                @update:value="updateButton(index, 'text', $event)">
+                            </sw-text-field>
+                            <sw-text-field
+                                label="URL"
+                                :value="btn.url"
+                                @update:value="updateButton(index, 'url', $event)"
+                                placeholder="https://...">
+                            </sw-text-field>
+                            <sw-single-select
+                                label="Variante"
+                                :value="btn.variant"
+                                @update:value="updateButton(index, 'variant', $event)"
+                                :options="buttonVariantOptions"
+                                value-property="value"
+                                label-property="label">
+                            </sw-single-select>
+                            <sw-switch-field
+                                label="In neuem Tab öffnen"
+                                :value="btn.newTab"
+                                @update:value="updateButton(index, 'newTab', $event)">
+                            </sw-switch-field>
+                            <sw-button variant="ghost" @click="removeButton(index)" class="bow-hero-slider-config__button-remove">
+                                <sw-icon name="regular-trash" size="16" /> Entfernen
+                            </sw-button>
+                            <hr v-if="index < currentSlide.buttons.length - 1" class="sw-cms-el-config-bow-hero-slider__divider">
+                        </div>
+                    </div>
+                    <p v-else class="bow-hero-slider-config__empty-hint">Noch keine Buttons hinzugefügt</p>
+                </div>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <h4>Button Styling</h4>
+
+                <sw-colorpicker
+                    label="Primary Button - Hintergrund"
+                    v-model:value="element.config.buttonPrimaryBg.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Primary Button - Textfarbe"
+                    v-model:value="element.config.buttonPrimaryColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Primary Button - Hover Hintergrund"
+                    v-model:value="element.config.buttonPrimaryHoverBg.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Secondary Button - Rahmenfarbe"
+                    v-model:value="element.config.buttonSecondaryBorder.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Secondary Button - Textfarbe"
+                    v-model:value="element.config.buttonSecondaryColor.value">
+                </sw-colorpicker>
+
+                <sw-text-field
+                    label="Button Border Radius"
+                    v-model:value="element.config.buttonBorderRadius.value"
+                    placeholder="4px">
+                </sw-text-field>
+            </div>
+
+            {# === TAB: Background === #}
+            <div v-show="activeTab === 'background'" class="sw-cms-el-config-bow-hero-slider__tab-content">
+                
+                <sw-single-select
+                    label="Hintergrund-Typ"
+                    :value="currentSlide.backgroundType"
+                    @update:value="updateSlideProperty('backgroundType', $event)"
+                    :options="backgroundTypeOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <sw-colorpicker
+                    v-if="currentSlide.backgroundType === 'color'"
+                    label="Hintergrundfarbe"
+                    :value="currentSlide.backgroundColor"
+                    @update:value="updateSlideProperty('backgroundColor', $event)">
+                </sw-colorpicker>
+
+                <sw-text-field
+                    v-if="currentSlide.backgroundType === 'gradient'"
+                    label="CSS Gradient"
+                    :value="currentSlide.backgroundGradient"
+                    @update:value="updateSlideProperty('backgroundGradient', $event)"
+                    placeholder="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                    help-text="CSS Gradient Syntax">
+                </sw-text-field>
+
+                <template v-if="currentSlide.backgroundType === 'image'">
+                    <sw-media-upload-v2
+                        variant="regular"
+                        :upload-tag="uploadTag"
+                        :source="backgroundPreviewSource"
+                        :allow-multi-select="false"
+                        :default-folder="cmsPageState.pageEntityName"
+                        :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+                        @media-upload-sidebar-open="onOpenMediaModal('background')"
+                        @media-upload-remove-image="onImageRemove"
+                    />
+
+                    <sw-upload-listener
+                        :upload-tag="uploadTag"
+                        auto-upload
+                        @media-upload-finish="onImageUpload"
+                    />
+                </template>
+
+                <sw-text-field
+                    v-if="currentSlide.backgroundType === 'video'"
+                    label="Video URL"
+                    :value="currentSlide.backgroundVideoUrl"
+                    @update:value="updateSlideProperty('backgroundVideoUrl', $event)"
+                    placeholder="https://example.com/video.mp4"
+                    help-text="MP4 Video URL - wird automatisch geloopt und stumm abgespielt">
+                </sw-text-field>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <sw-switch-field
+                    label="Overlay aktivieren"
+                    :value="currentSlide.overlayEnabled"
+                    @update:value="updateSlideProperty('overlayEnabled', $event)">
+                </sw-switch-field>
+
+                <sw-colorpicker
+                    v-if="currentSlide.overlayEnabled"
+                    label="Overlay Farbe"
+                    :value="currentSlide.overlayColor"
+                    @update:value="updateSlideProperty('overlayColor', $event)"
+                    alpha>
+                </sw-colorpicker>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <sw-single-select
+                    label="Layout"
+                    :value="currentSlide.layout"
+                    @update:value="updateSlideProperty('layout', $event)"
+                    :options="layoutOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <sw-single-select
+                    label="Text Ausrichtung"
+                    :value="currentSlide.contentAlignment"
+                    @update:value="updateSlideProperty('contentAlignment', $event)"
+                    :options="alignmentOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <sw-single-select
+                    label="Vertikale Ausrichtung"
+                    :value="currentSlide.verticalAlignment"
+                    @update:value="updateSlideProperty('verticalAlignment', $event)"
+                    :options="verticalAlignmentOptions"
+                    value-property="value"
+                    label-property="label">
+                </sw-single-select>
+
+                <sw-text-field
+                    label="Mindesthöhe"
+                    :value="currentSlide.minHeight"
+                    @update:value="updateSlideProperty('minHeight', $event)"
+                    placeholder="500px">
+                </sw-text-field>
+            </div>
+
+            {# === TAB: Styling === #}
+            <div v-show="activeTab === 'styling'" class="sw-cms-el-config-bow-hero-slider__tab-content">
+                
+                <h4>Überschriften</h4>
+
+                <sw-colorpicker
+                    label="Hauptüberschrift Farbe"
+                    v-model:value="element.config.headlineColor.value">
+                </sw-colorpicker>
+
+                <sw-text-field
+                    label="Hauptüberschrift Schriftgröße"
+                    v-model:value="element.config.headlineFontSize.value"
+                    placeholder="48px">
+                </sw-text-field>
+
+                <sw-text-field
+                    label="Hauptüberschrift Schriftgröße (Mobil)"
+                    v-model:value="element.config.headlineFontSizeMobile.value"
+                    placeholder="32px">
+                </sw-text-field>
+
+                <sw-colorpicker
+                    label="Animierte Wörter Farbe"
+                    v-model:value="element.config.animatedWordColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Subheadline Farbe"
+                    v-model:value="element.config.subheadlineColor.value">
+                </sw-colorpicker>
+
+                <sw-text-field
+                    label="Subheadline Schriftgröße"
+                    v-model:value="element.config.subheadlineFontSize.value"
+                    placeholder="16px">
+                </sw-text-field>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <h4>Beschreibung</h4>
+
+                <sw-colorpicker
+                    label="Beschreibung Farbe"
+                    v-model:value="element.config.descriptionColor.value">
+                </sw-colorpicker>
+
+                <sw-text-field
+                    label="Beschreibung Schriftgröße"
+                    v-model:value="element.config.descriptionFontSize.value"
+                    placeholder="18px">
+                </sw-text-field>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <h4>USPs</h4>
+
+                <sw-text-field
+                    label="Icon Größe"
+                    v-model:value="element.config.uspIconSize.value"
+                    placeholder="24px">
+                </sw-text-field>
+
+                <sw-colorpicker
+                    label="Icon Farbe"
+                    v-model:value="element.config.uspIconColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Text Farbe"
+                    v-model:value="element.config.uspTextColor.value">
+                </sw-colorpicker>
+
+                <hr class="sw-cms-el-config-bow-hero-slider__divider">
+
+                <h4>Liste</h4>
+
+                <sw-colorpicker
+                    label="Listen-Icon Farbe"
+                    v-model:value="element.config.listIconColor.value">
+                </sw-colorpicker>
+
+                <sw-colorpicker
+                    label="Listen-Text Farbe"
+                    v-model:value="element.config.listTextColor.value">
+                </sw-colorpicker>
+            </div>
+
+            {# === TAB: Slider === #}
+            <div v-show="activeTab === 'slider'" class="sw-cms-el-config-bow-hero-slider__tab-content">
+                
+                <sw-switch-field
+                    label="Slider aktivieren"
+                    v-model:value="element.config.sliderEnabled.value"
+                    help-text="Bei nur einem Slide wird der Slider automatisch deaktiviert">
+                </sw-switch-field>
+
+                <template v-if="element.config.sliderEnabled.value">
+                    <sw-switch-field
+                        label="Autoplay"
+                        v-model:value="element.config.autoplay.value">
+                    </sw-switch-field>
+
+                    <sw-number-field
+                        v-if="element.config.autoplay.value"
+                        label="Autoplay Geschwindigkeit (ms)"
+                        v-model:value="element.config.autoplaySpeed.value"
+                        :min="1000"
+                        :max="15000"
+                        :step="500">
+                    </sw-number-field>
+
+                    <sw-switch-field
+                        label="Loop"
+                        v-model:value="element.config.loop.value">
+                    </sw-switch-field>
+
+                    <sw-switch-field
+                        label="Navigation Pfeile anzeigen"
+                        v-model:value="element.config.showNavigation.value">
+                    </sw-switch-field>
+
+                    <sw-switch-field
+                        label="Pagination Dots anzeigen"
+                        v-model:value="element.config.showPagination.value">
+                    </sw-switch-field>
+
+                    <sw-single-select
+                        label="Übergangs-Effekt"
+                        v-model:value="element.config.transitionEffect.value"
+                        :options="transitionEffectOptions"
+                        value-property="value"
+                        label-property="label">
+                    </sw-single-select>
+
+                    <sw-number-field
+                        label="Übergangs-Dauer (ms)"
+                        v-model:value="element.config.transitionSpeed.value"
+                        :min="100"
+                        :max="2000"
+                        :step="100">
+                    </sw-number-field>
+                </template>
+            </div>
+        </template>
+    </sw-tabs>
+
+    {# Media Modal #}
+    <sw-media-modal-v2
+        v-if="mediaModalIsOpen"
+        variant="full"
+        :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+        :entity-context="cmsPageState.entityName"
+        :allow-multi-select="false"
+        :initial-folder-id="cmsPageState.defaultMediaFolderId"
+        @media-upload-remove-image="onImageRemove"
+        @media-modal-selection-change="onSelectionChanges"
+        @modal-close="onCloseModal"
+    />
+</div>

@@ -1,0 +1,483 @@
+{% block sw_cms_element_bow_service_card_config %}
+<div class="sw-cms-el-config-bow-service-card">
+    
+    {% block sw_cms_element_bow_service_card_config_tabs %}
+    <sw-tabs
+        position-identifier="sw-cms-element-config-bow-service-card"
+        class="sw-cms-el-config-bow-service-card__tabs"
+        default-item="content"
+    >
+        <template #default="{ active }">
+            {% block sw_cms_element_bow_service_card_config_tab_content %}
+            <sw-tabs-item
+                name="content"
+                :active-tab="active"
+            >
+                {{ $tc('sw-cms.elements.bowServiceCard.config.tab.content') }}
+            </sw-tabs-item>
+            {% endblock %}
+            
+            {% block sw_cms_element_bow_service_card_config_tab_icon %}
+            <sw-tabs-item
+                name="icon"
+                :active-tab="active"
+            >
+                {{ $tc('sw-cms.elements.bowServiceCard.config.tab.icon') }}
+            </sw-tabs-item>
+            {% endblock %}
+
+            {% block sw_cms_element_bow_service_card_config_tab_image %}
+            <sw-tabs-item
+                name="image"
+                :active-tab="active"
+            >
+                Bild
+            </sw-tabs-item>
+            {% endblock %}
+            
+            {% block sw_cms_element_bow_service_card_config_tab_colors %}
+            <sw-tabs-item
+                name="colors"
+                :active-tab="active"
+            >
+                {{ $tc('sw-cms.elements.bowServiceCard.config.tab.colors') }}
+            </sw-tabs-item>
+            {% endblock %}
+            
+            {% block sw_cms_element_bow_service_card_config_tab_layout %}
+            <sw-tabs-item
+                name="layout"
+                :active-tab="active"
+            >
+                {{ $tc('sw-cms.elements.bowServiceCard.config.tab.layout') }}
+            </sw-tabs-item>
+            {% endblock %}
+        </template>
+
+        {# === ALL TAB CONTENT IN ONE SLOT === #}
+        <template #content="{ active }">
+            
+            {# === CONTENT TAB === #}
+            {% block sw_cms_element_bow_service_card_config_content %}
+            <sw-container
+                v-if="active === 'content'"
+                columns="1fr"
+                gap="20px"
+            >
+                {# Subtitle #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.subtitle')"
+                    :value="element.config.subtitle.value"
+                    @update:value="onInputChange('subtitle', $event)"
+                />
+                
+                {# Title #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.title')"
+                    :value="element.config.title.value"
+                    @update:value="onInputChange('title', $event)"
+                />
+                
+                {# Content #}
+                <sw-textarea-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.content')"
+                    :modelValue="element.config.content.value"
+                    @update:modelValue="onInputChange('content', $event)"
+                />
+                
+                {# URL #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.url')"
+                    :value="element.config.url.value"
+                    @update:value="onInputChange('url', $event)"
+                />
+                
+                {# Link Text #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.linkText')"
+                    :value="element.config.linkText.value"
+                    @update:value="onInputChange('linkText', $event)"
+                />
+                
+                {# Link Style (Link oder Button) #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.linkStyle')"
+                    :options="linkStyleOptions"
+                    :value="currentLinkStyle"
+                    @update:value="onLinkStyleChange"
+                />
+                
+                {# New Tab #}
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.newTab')"
+                    :value="element.config.newTab.value"
+                    @update:value="onInputChange('newTab', $event)"
+                />
+            </sw-container>
+            {% endblock %}
+            
+            {# === ICON TAB === #}
+            {% block sw_cms_element_bow_service_card_config_icon %}
+            <sw-container
+                v-if="active === 'icon'"
+                columns="1fr"
+                gap="20px"
+            >
+                {# Icon Type #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconType')"
+                    :options="iconTypeOptions"
+                    :value="element.config.iconType.value"
+                    @update:value="onInputChange('iconType', $event)"
+                />
+                
+                {# Icon Position #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconPosition')"
+                    :options="iconPositionOptions"
+                    :value="element.config.iconPosition.value"
+                    @update:value="onInputChange('iconPosition', $event)"
+                />
+                
+                {# Emoji Input (if emoji type) #}
+                <sw-text-field
+                    v-if="element.config.iconType.value === 'emoji'"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconEmoji')"
+                    :value="element.config.iconEmoji.value"
+                    @update:value="onInputChange('iconEmoji', $event)"
+                />
+                
+                {# Lucide Icon Input (if lucide type) #}
+                <sw-text-field
+                    v-if="element.config.iconType.value === 'lucide'"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconLucide')"
+                    :value="element.config.iconLucide.value"
+                    @update:value="onInputChange('iconLucide', $event)"
+                    help-text="Icon-Name von lucide.dev/icons (z.B. rocket, heart, star, shopping-cart)"
+                />
+                
+                {# Lucide Icon Preview Link #}
+                <sw-external-link
+                    v-if="element.config.iconType.value === 'lucide'"
+                    href="https://lucide.dev/icons"
+                    small
+                >
+                    Alle Lucide Icons ansehen →
+                </sw-external-link>
+                
+                {# Image Upload (if image type) #}
+                <sw-upload-listener
+                    v-if="element.config.iconType.value === 'image'"
+                    :upload-tag="uploadTag"
+                    auto-upload
+                    @media-upload-finish="onImageUpload"
+                />
+                
+                <sw-media-upload-v2
+                    v-if="element.config.iconType.value === 'image'"
+                    variant="regular"
+                    :upload-tag="uploadTag"
+                    :source="previewSource"
+                    :allow-multi-select="false"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconImage')"
+                    :default-folder="cmsPageState.pageEntityName"
+                    :on-media-upload-sidebar-open="onOpenMediaModal"
+                    @sw-media-upload-media-upload-success="onImageUpload"
+                    @media-drop="onImageUpload"
+                    @media-upload-remove-image="onImageRemove"
+                    @media-upload-sidebar-open="onOpenMediaModal"
+                />
+                
+                {# Icon Size #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconSize')"
+                    :value="element.config.iconSize.value"
+                    @update:value="onInputChange('iconSize', $event)"
+                    help-text="z.B. 4rem, 64px"
+                />
+                
+                {# Icon Background Gradient #}
+                <sw-container columns="1fr 1fr" gap="20px">
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconGradientStart')"
+                        :value="element.config.iconBgGradientStart.value"
+                        @update:value="onInputChange('iconBgGradientStart', $event)"
+                    />
+                    
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.iconGradientEnd')"
+                        :value="element.config.iconBgGradientEnd.value"
+                        @update:value="onInputChange('iconBgGradientEnd', $event)"
+                    />
+                </sw-container>
+            </sw-container>
+            {% endblock %}
+
+            {# === IMAGE TAB === #}
+            {% block sw_cms_element_bow_service_card_config_image %}
+            <sw-container
+                v-if="active === 'image'"
+                columns="1fr"
+                gap="20px"
+            >
+                {# Image Source #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardImageSource')"
+                    :options="cardImageSourceOptions"
+                    :value="currentCardImageSource"
+                    @update:value="onInputChange('cardImageSource', $event)"
+                />
+
+                {# Category Select (wenn Kategorie-Bild gewählt) #}
+                <sw-entity-single-select
+                    v-if="currentCardImageSource === 'category'"
+                    entity="category"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardImageCategory')"
+                    :value="element.config.cardImageCategory?.value"
+                    @update:value="onCategoryChange"
+                    :criteria="categoryCriteria"
+                    label-property="name"
+                    value-property="id"
+                />
+
+                {# Custom Image Upload (wenn eigenes Bild gewählt) #}
+                <template v-if="currentCardImageSource === 'custom'">
+                    <sw-upload-listener
+                        :upload-tag="cardImageUploadTag"
+                        auto-upload
+                        @media-upload-finish="onCardImageUpload"
+                    />
+
+                    <sw-media-upload-v2
+                        variant="regular"
+                        :upload-tag="cardImageUploadTag"
+                        :source="cardImagePreviewSource"
+                        :allow-multi-select="false"
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardImageUpload')"
+                        :default-folder="cmsPageState.pageEntityName"
+                        :on-media-upload-sidebar-open="onOpenCardImageMediaModal"
+                        @sw-media-upload-media-upload-success="onCardImageUpload"
+                        @media-drop="onCardImageUpload"
+                        @media-upload-remove-image="onCardImageRemove"
+                        @media-upload-sidebar-open="onOpenCardImageMediaModal"
+                    />
+                </template>
+
+                {# Image Position #}
+                <sw-single-select
+                    v-if="currentCardImageSource !== 'none'"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardImagePosition')"
+                    :options="cardImagePositionOptions"
+                    :value="currentCardImagePosition"
+                    @update:value="onInputChange('cardImagePosition', $event)"
+                />
+
+                {# Image Height #}
+                <sw-text-field
+                    v-if="currentCardImageSource !== 'none'"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardImageHeight')"
+                    :value="element.config.cardImageHeight?.value || '180px'"
+                    @update:value="onInputChange('cardImageHeight', $event)"
+                    help-text="z.B. 180px, 200px, 12rem"
+                />
+
+                {# Image Object Fit #}
+                <sw-single-select
+                    v-if="currentCardImageSource !== 'none'"
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardImageObjectFit')"
+                    :options="cardImageObjectFitOptions"
+                    :value="element.config.cardImageObjectFit?.value || 'cover'"
+                    @update:value="onInputChange('cardImageObjectFit', $event)"
+                />
+            </sw-container>
+            {% endblock %}
+            
+            {# === COLORS TAB === #}
+            {% block sw_cms_element_bow_service_card_config_colors %}
+            <sw-container
+                v-if="active === 'colors'"
+                columns="1fr"
+                gap="20px"
+            >
+                <h4>{{ $tc('sw-cms.elements.bowServiceCard.config.section.cardColors') }}</h4>
+                
+                <sw-container columns="1fr 1fr" gap="20px">
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.backgroundColor')"
+                        :value="element.config.backgroundColor.value"
+                        @update:value="onInputChange('backgroundColor', $event)"
+                    />
+                    
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.borderColor')"
+                        :value="element.config.borderColor.value"
+                        @update:value="onInputChange('borderColor', $event)"
+                    />
+                </sw-container>
+                
+                <sw-container columns="1fr 1fr" gap="20px">
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.hoverBorderColor')"
+                        :value="element.config.hoverBorderColor.value"
+                        @update:value="onInputChange('hoverBorderColor', $event)"
+                    />
+                    
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.shadowColor')"
+                        :value="element.config.shadowColor.value"
+                        @update:value="onInputChange('shadowColor', $event)"
+                    />
+                </sw-container>
+                
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.hoverShadowColor')"
+                    :value="element.config.hoverShadowColor.value"
+                    @update:value="onInputChange('hoverShadowColor', $event)"
+                />
+                
+                <h4>{{ $tc('sw-cms.elements.bowServiceCard.config.section.textColors') }}</h4>
+                
+                <sw-container columns="1fr 1fr" gap="20px">
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.titleColor')"
+                        :value="element.config.titleColor.value"
+                        @update:value="onInputChange('titleColor', $event)"
+                    />
+                    
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.subtitleColor')"
+                        :value="element.config.subtitleColor.value"
+                        @update:value="onInputChange('subtitleColor', $event)"
+                    />
+                </sw-container>
+                
+                <sw-container columns="1fr 1fr" gap="20px">
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.textColor')"
+                        :value="element.config.textColor.value"
+                        @update:value="onInputChange('textColor', $event)"
+                    />
+                    
+                    <sw-colorpicker
+                        :label="$tc('sw-cms.elements.bowServiceCard.config.label.linkColor')"
+                        :value="element.config.linkColor.value"
+                        @update:value="onInputChange('linkColor', $event)"
+                    />
+                </sw-container>
+
+                {# Button Styling - nur sichtbar wenn linkStyle = button #}
+                <template v-if="currentLinkStyle === 'button'">
+                    <h4>Button Styling</h4>
+                    
+                    <sw-container columns="1fr 1fr" gap="20px">
+                        <sw-colorpicker
+                            label="Button Hintergrund"
+                            :value="element.config.buttonBgColor?.value || '#0066cc'"
+                            @update:value="onInputChange('buttonBgColor', $event)"
+                        />
+                        
+                        <sw-colorpicker
+                            label="Button Textfarbe"
+                            :value="element.config.buttonTextColor?.value || '#ffffff'"
+                            @update:value="onInputChange('buttonTextColor', $event)"
+                        />
+                    </sw-container>
+                    
+                    <sw-container columns="1fr 1fr" gap="20px">
+                        <sw-colorpicker
+                            label="Button Rahmenfarbe"
+                            :value="element.config.buttonBorderColor?.value || '#0066cc'"
+                            @update:value="onInputChange('buttonBorderColor', $event)"
+                        />
+                        
+                        <sw-colorpicker
+                            label="Button Hover Hintergrund"
+                            :value="element.config.buttonHoverBgColor?.value || '#0052a3'"
+                            @update:value="onInputChange('buttonHoverBgColor', $event)"
+                        />
+                    </sw-container>
+                    
+                    <sw-text-field
+                        label="Button Border Radius"
+                        :value="element.config.buttonBorderRadius?.value || '2rem'"
+                        @update:value="onInputChange('buttonBorderRadius', $event)"
+                        help-text="z.B. 2rem, 4px, 0"
+                    />
+                </template>
+            </sw-container>
+            {% endblock %}
+            
+            {# === LAYOUT TAB === #}
+            {% block sw_cms_element_bow_service_card_config_layout %}
+            <sw-container
+                v-if="active === 'layout'"
+                columns="1fr"
+                gap="20px"
+            >
+                {# Card Height #}
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.cardHeight')"
+                    :options="cardHeightOptions"
+                    :value="element.config.cardHeight.value"
+                    @update:value="onInputChange('cardHeight', $event)"
+                />
+                
+                {# Border Width #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.borderWidth')"
+                    :value="element.config.borderWidth.value"
+                    @update:value="onInputChange('borderWidth', $event)"
+                    help-text="z.B. 1px, 2px"
+                />
+                
+                {# Border Radius #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.borderRadius')"
+                    :value="element.config.borderRadius.value"
+                    @update:value="onInputChange('borderRadius', $event)"
+                    help-text="z.B. 1rem, 8px"
+                />
+                
+                {# Shadow Size #}
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowServiceCard.config.label.shadowSize')"
+                    :value="element.config.shadowSize.value"
+                    @update:value="onInputChange('shadowSize', $event)"
+                    help-text="z.B. 0 6px 18px"
+                />
+            </sw-container>
+            {% endblock %}
+            
+        </template>
+        
+    </sw-tabs>
+    {% endblock %}
+    
+    {# Media Modal (Icon) #}
+    <sw-media-modal-v2
+        v-if="mediaModalIsOpen"
+        variant="full"
+        :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+        :entity-context="cmsPageState?.entityName || 'cms_page'"
+        :allow-multi-select="false"
+        :initial-folder-id="cmsPageState?.defaultMediaFolderId || null"
+        @media-upload-remove-image="onImageRemove"
+        @media-modal-selection-change="onSelectionChanges"
+        @modal-close="onCloseModal"
+    />
+
+    {# Media Modal (Card Image) #}
+    <sw-media-modal-v2
+        v-if="cardImageMediaModalIsOpen"
+        variant="full"
+        :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+        :entity-context="cmsPageState?.entityName || 'cms_page'"
+        :allow-multi-select="false"
+        :initial-folder-id="cmsPageState?.defaultMediaFolderId || null"
+        @media-upload-remove-image="onCardImageRemove"
+        @media-modal-selection-change="onCardImageMediaSelectionChange"
+        @modal-close="onCloseCardImageMediaModal"
+    />
+    
+</div>
+{% endblock %}

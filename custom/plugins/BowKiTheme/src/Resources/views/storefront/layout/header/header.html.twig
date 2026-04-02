@@ -1,0 +1,22 @@
+{% sw_extends '@Storefront/storefront/layout/header/header.html.twig' %}
+
+{% block layout_header %}
+    <div class="container d-flex justify-content-between align-items-center" data-scroll-nav>
+        <div class="header-left d-flex align-items-center">
+            {% block layout_header_logo %}
+                <div class="header-logo-col">
+                    {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
+                </div>
+            {% endblock %}
+           {% block layout_header_navigation %}
+                <div class="header-main-navigation d-none d-lg-block">
+                    <nav class="main-navigation">
+                        {% sw_include '@Storefront/storefront/layout/navbar/navbar.html.twig' %}
+                    </nav>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}
+
+   

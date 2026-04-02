@@ -1,0 +1,44 @@
+{% block block_bow_logo_slider %}
+    {# BOW Logo Slider Block - Nutzt das konfigurierbare Element #}
+    {% set element = block.slots.getSlot('logoSlider') %}
+    
+    {% if element %}
+        {% sw_include '@Storefront/storefront/element/cms-element-bow-logo-slider.html.twig' with {
+            element: element
+        } %}
+    {% else %}
+        {# Fallback: Alte Struktur für Rückwärtskompatibilität #}
+        {% set slider_data = block.slots.getSlot('logoSlider').data.sliderItems %}
+
+        <div class="cms-element-bow-logo-slider">
+            <div class="bow-logo-slider">
+                <div class="bow-logo-slider-container" style="opacity: 0">
+                    <div class="bow-logo-slider-inner">
+                    {% for image in slider_data %}
+                        <div class="bow-logo-slider-item-container">
+                            <a href="{{ image.url }}">
+                                <img
+                                    src="{{ image.media.url }}"
+                                    alt="{{ (image.media.translated.alt ?: '') }}"
+                                    title="{{ (image.media.translated.title ?: '') }}"
+                                >
+                            </a>
+                        </div>
+                    {% endfor %}
+                    </div>
+                </div>
+
+                {% block element_logo_slider_controls %}
+                    <div class="bow-logo-slider-controls-container">
+                        <button class="bow-logo-slider-controls controls-prev">
+                            {% sw_icon 'arrow-head-left' %}
+                        </button>
+                        <button class="bow-logo-slider-controls controls-next">
+                            {% sw_icon 'arrow-head-right' %}
+                        </button>
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

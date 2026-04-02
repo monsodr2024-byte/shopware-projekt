@@ -1,0 +1,11 @@
+{% block sw_cms_block_bow_faq %}
+    <div class="sw-cms-block-bow-faq">
+        <slot name="faq">
+            {% block sw_cms_block_bow_faq_slot_faq %}
+                <div class="sw-cms-block-bow-faq__slot">
+                    FAQ
+                </div>
+            {% endblock %}
+        </slot>
+    </div>
+{% endblock %}

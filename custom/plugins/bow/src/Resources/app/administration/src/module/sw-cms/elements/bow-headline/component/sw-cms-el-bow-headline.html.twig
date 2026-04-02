@@ -1,0 +1,43 @@
+{% block sw_cms_element_bow_headline %}
+    <div class="sw-cms-el-bow-headline" :style="wrapperStyles">
+        
+        <!-- Badge -->
+        <template v-if="badgeEnabled && badgeText">
+            <div class="bow-headline-badge" :style="badgeStyles">
+                <sw-icon v-if="badgeIcon" :name="badgeIcon" size="14px" />
+                <span>{{ badgeText }}</span>
+            </div>
+            
+            <!-- Divider after Badge -->
+            <div v-if="dividerEnabled && dividerPosition === 'after-badge'" 
+                 class="bow-headline-divider" 
+                 :style="dividerStyles">
+            </div>
+        </template>
+        
+        <!-- Headline -->
+        <component :is="headlineTag" class="bow-headline-title" :style="headlineStyles">
+            {{ headlineText }}
+        </component>
+        
+        <!-- Divider after Headline -->
+        <div v-if="dividerEnabled && dividerPosition === 'after-headline'" 
+             class="bow-headline-divider" 
+             :style="dividerStyles">
+        </div>
+        
+        <!-- Subline -->
+        <template v-if="sublineEnabled && sublineText">
+            <component :is="sublineTag" class="bow-headline-subline" :style="sublineStyles">
+                {{ sublineText }}
+            </component>
+            
+            <!-- Divider after Subline -->
+            <div v-if="dividerEnabled && dividerPosition === 'after-subline'" 
+                 class="bow-headline-divider" 
+                 :style="dividerStyles">
+            </div>
+        </template>
+        
+    </div>
+{% endblock %}

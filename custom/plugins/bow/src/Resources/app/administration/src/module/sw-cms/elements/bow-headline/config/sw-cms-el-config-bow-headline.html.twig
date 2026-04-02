@@ -1,0 +1,287 @@
+{% block sw_cms_el_config_bow_headline %}
+<div class="sw-cms-el-config-bow-headline">
+    <sw-tabs 
+        position-identifier="sw-cms-element-config-bow-headline"
+        default-item="content"
+    >
+        <template #default="{ active }">
+            <sw-tabs-item name="content" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowHeadline.config.tabs.content') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="headline" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowHeadline.config.tabs.headline') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="subline" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowHeadline.config.tabs.subline') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="divider" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowHeadline.config.tabs.divider') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="layout" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowHeadline.config.tabs.layout') }}
+            </sw-tabs-item>
+        </template>
+        
+        <template #content="{ active }">
+            
+            {# === CONTENT TAB === #}
+            <sw-container v-show="active === 'content'" columns="1fr" gap="20px">
+                <mt-textarea
+                    :label="$tc('sw-cms.elements.bowHeadline.config.headlineText')"
+                    :placeholder="$tc('sw-cms.elements.bowHeadline.config.headlineTextPlaceholder')"
+                    v-model="element.config.headlineText.value"
+                />
+                
+                <mt-switch
+                    :label="$tc('sw-cms.elements.bowHeadline.config.sublineEnabled')"
+                    v-model="element.config.sublineEnabled.value"
+                />
+                
+                <mt-text-field
+                    v-show="element.config.sublineEnabled.value"
+                    :label="$tc('sw-cms.elements.bowHeadline.config.sublineText')"
+                    :placeholder="$tc('sw-cms.elements.bowHeadline.config.sublineTextPlaceholder')"
+                    v-model="element.config.sublineText.value"
+                />
+                
+                <mt-switch
+                    :label="$tc('sw-cms.elements.bowHeadline.config.badgeEnabled')"
+                    v-model="element.config.badgeEnabled.value"
+                />
+                
+                <mt-text-field
+                    v-show="element.config.badgeEnabled.value"
+                    :label="$tc('sw-cms.elements.bowHeadline.config.badgeText')"
+                    :placeholder="$tc('sw-cms.elements.bowHeadline.config.badgeTextPlaceholder')"
+                    v-model="element.config.badgeText.value"
+                />
+                
+                <mt-select
+                    v-show="element.config.badgeEnabled.value"
+                    :label="'Badge Position'"
+                    :options="badgePositionOptions"
+                    v-model="element.config.badgePosition.value"
+                />
+                
+                <mt-switch
+                    :label="$tc('sw-cms.elements.bowHeadline.config.dividerEnabled')"
+                    v-model="element.config.dividerEnabled.value"
+                />
+            </sw-container>
+            
+            {# === HEADLINE TAB === #}
+            <sw-container v-show="active === 'headline'" columns="1fr" gap="20px">
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.headlineTag')"
+                    :options="headlineTagOptions"
+                    v-model="element.config.headlineTag.value"
+                />
+                
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.colorType.label')"
+                    :options="colorTypeOptions"
+                    v-model="element.config.headlineColorType.value"
+                />
+                
+                <mt-colorpicker
+                    v-show="element.config.headlineColorType.value === 'solid'"
+                    :label="$tc('sw-cms.elements.bowHeadline.config.headlineColor')"
+                    v-model="element.config.headlineColor.value"
+                />
+                
+                <template v-if="element.config.headlineColorType.value === 'gradient'">
+                    <mt-colorpicker
+                        :label="$tc('sw-cms.elements.bowHeadline.config.gradientStart')"
+                        v-model="element.config.headlineGradientStart.value"
+                    />
+                    <mt-colorpicker
+                        :label="$tc('sw-cms.elements.bowHeadline.config.gradientEnd')"
+                        v-model="element.config.headlineGradientEnd.value"
+                    />
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.gradientDirection')"
+                        :options="gradientDirectionOptions"
+                        v-model="element.config.headlineGradientDirection.value"
+                    />
+                </template>
+                
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.fontSize')"
+                    :options="fontSizeOptions"
+                    v-model="element.config.headlineFontSize.value"
+                />
+                
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.fontWeight')"
+                    :options="fontWeightOptions"
+                    v-model="element.config.headlineFontWeight.value"
+                />
+                
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.textTransform')"
+                    :options="textTransformOptions"
+                    v-model="element.config.headlineTextTransform.value"
+                />
+            </sw-container>
+            
+            {# === SUBLINE TAB === #}
+            <sw-container v-show="active === 'subline'" columns="1fr" gap="20px">
+                <template v-if="element.config.sublineEnabled.value">
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.sublineTag')"
+                        :options="sublineTagOptions"
+                        v-model="element.config.sublineTag.value"
+                    />
+                    
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.colorType.label')"
+                        :options="colorTypeOptions"
+                        v-model="element.config.sublineColorType.value"
+                    />
+                    
+                    <mt-colorpicker
+                        v-show="element.config.sublineColorType.value === 'solid'"
+                        :label="$tc('sw-cms.elements.bowHeadline.config.sublineColor')"
+                        v-model="element.config.sublineColor.value"
+                    />
+                    
+                    <template v-if="element.config.sublineColorType.value === 'gradient'">
+                        <mt-colorpicker
+                            :label="$tc('sw-cms.elements.bowHeadline.config.gradientStart')"
+                            v-model="element.config.sublineGradientStart.value"
+                        />
+                        <mt-colorpicker
+                            :label="$tc('sw-cms.elements.bowHeadline.config.gradientEnd')"
+                            v-model="element.config.sublineGradientEnd.value"
+                        />
+                        <mt-select
+                            :label="$tc('sw-cms.elements.bowHeadline.config.gradientDirection')"
+                            :options="gradientDirectionOptions"
+                            v-model="element.config.sublineGradientDirection.value"
+                        />
+                    </template>
+                    
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.fontSize')"
+                        :options="fontSizeOptions"
+                        v-model="element.config.sublineFontSize.value"
+                    />
+                    
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.fontWeight')"
+                        :options="fontWeightOptions"
+                        v-model="element.config.sublineFontWeight.value"
+                    />
+                </template>
+                
+                <mt-banner v-else variant="info">
+                    {{ $tc('sw-cms.elements.bowHeadline.config.sublineDisabledHint') }}
+                </mt-banner>
+            </sw-container>
+            
+            {# === DIVIDER TAB === #}
+            <sw-container v-show="active === 'divider'" columns="1fr" gap="20px">
+                <template v-if="element.config.dividerEnabled.value">
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.dividerPosition.label')"
+                        :options="dividerPositionOptions"
+                        v-model="element.config.dividerPosition.value"
+                    />
+                    
+                    <mt-select
+                        :label="'Ausrichtung'"
+                        :options="dividerAlignmentOptions"
+                        v-model="element.config.dividerAlignment.value"
+                    />
+                    
+                    <mt-switch
+                        :label="$tc('sw-cms.elements.bowHeadline.config.dividerGradient')"
+                        v-model="element.config.dividerGradient.value"
+                    />
+                    
+                    <mt-colorpicker
+                        v-show="!element.config.dividerGradient.value"
+                        :label="$tc('sw-cms.elements.bowHeadline.config.dividerColor')"
+                        v-model="element.config.dividerColor.value"
+                    />
+                    
+                    <template v-if="element.config.dividerGradient.value">
+                        <mt-colorpicker
+                            :label="$tc('sw-cms.elements.bowHeadline.config.gradientStart')"
+                            v-model="element.config.dividerGradientStart.value"
+                        />
+                        <mt-colorpicker
+                            :label="$tc('sw-cms.elements.bowHeadline.config.gradientEnd')"
+                            v-model="element.config.dividerGradientEnd.value"
+                        />
+                    </template>
+                    
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.dividerWidth')"
+                        :options="dividerWidthOptions"
+                        v-model="element.config.dividerWidth.value"
+                    />
+                    
+                    <mt-select
+                        :label="$tc('sw-cms.elements.bowHeadline.config.dividerHeight')"
+                        :options="dividerHeightOptions"
+                        v-model="element.config.dividerHeight.value"
+                    />
+                </template>
+                
+                <mt-banner v-else variant="info">
+                    {{ $tc('sw-cms.elements.bowHeadline.config.dividerDisabledHint') }}
+                </mt-banner>
+            </sw-container>
+            
+            {# === LAYOUT TAB === #}
+            <sw-container v-show="active === 'layout'" columns="1fr" gap="20px">
+                <mt-text-field
+                    :label="$tc('sw-cms.elements.bowHeadline.config.anchorId')"
+                    :placeholder="$tc('sw-cms.elements.bowHeadline.config.anchorIdPlaceholder')"
+                    :helpText="$tc('sw-cms.elements.bowHeadline.config.anchorIdHelpText')"
+                    v-model="element.config.anchorId.value"
+                />
+
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.alignment.label')"
+                    :options="alignmentOptions"
+                    v-model="element.config.alignment.value"
+                />
+
+                <mt-select
+                    :label="$tc('sw-cms.elements.bowHeadline.config.verticalAlignment.label')"
+                    :options="verticalAlignmentOptions"
+                    v-model="element.config.verticalAlignment.value"
+                    :helpText="$tc('sw-cms.elements.bowHeadline.config.verticalAlignment.helpText')"
+                />
+                
+                <mt-text-field
+                    :label="$tc('sw-cms.elements.bowHeadline.config.badgeSpacing')"
+                    placeholder="16px"
+                    v-model="element.config.badgeSpacing.value"
+                />
+                
+                <mt-text-field
+                    :label="$tc('sw-cms.elements.bowHeadline.config.headlineSpacing')"
+                    placeholder="16px"
+                    v-model="element.config.headlineSpacing.value"
+                />
+                
+                <mt-switch
+                    :label="$tc('sw-cms.elements.bowHeadline.config.animationEnabled')"
+                    v-model="element.config.animationEnabled.value"
+                />
+                
+                <mt-select
+                    v-show="element.config.animationEnabled.value"
+                    :label="$tc('sw-cms.elements.bowHeadline.config.animationType')"
+                    :options="animationTypeOptions"
+                    v-model="element.config.animationType.value"
+                />
+            </sw-container>
+            
+        </template>
+    </sw-tabs>
+</div>
+{% endblock %}

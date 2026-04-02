@@ -1,0 +1,8 @@
+{% block element_block_bow_headline %}
+    <div class="cms-block-bow-headline">
+        {% block element_block_bow_headline_slot_headline %}
+            {% set element = block.slots.getSlot('headline') %}
+            {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { 'element': element } %}
+        {% endblock %}
+    </div>
+{% endblock %}

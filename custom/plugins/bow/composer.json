@@ -1,0 +1,34 @@
+{
+  "name": "bow/cms-elements",
+  "description": "CMS Elements",
+  "version": "1.1.0",
+  "type": "shopware-platform-plugin",
+  "keywords": ["blog", "news"],
+  "license": "proprietary",
+  "authors":[
+    {
+      "name": "BOW E-Commerce Agentur GmbH",
+      "homepage": "https://bow-agentur.de",
+      "role": "Manufacturer"
+    }
+  ],
+  "require": {
+    "shopware/core": "*"
+  },
+  "extra": {
+    "shopware-plugin-class": "Bow\\CmsElements\\BowCmsElements",
+    "label": {
+      "de-DE": "CMS Elemente",
+      "en-GB": "CMS Elements"
+    },
+    "manufacturerLink": {
+      "de-DE": "https://bow-agentur.de",
+      "en-GB": "https://bow-agentur.de"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Bow\\CmsElements\\": "src/"
+    }
+  }
+}

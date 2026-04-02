@@ -1,0 +1,250 @@
+{% block sw_cms_element_bow_logo_slider_config %}
+<div class="sw-cms-el-config-bow-logo-slider">
+    
+    {% block sw_cms_element_bow_logo_slider_config_tabs %}
+    <sw-tabs
+        position-identifier="sw-cms-element-config-bow-logo-slider"
+        class="sw-cms-el-config-bow-logo-slider__tabs"
+        default-item="media"
+    >
+        <template #default="{ active }">
+            <sw-tabs-item name="media" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowLogoSlider.config.tab.media') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="layout" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowLogoSlider.config.tab.layout') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="animation" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowLogoSlider.config.tab.animation') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="hover" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowLogoSlider.config.tab.hover') }}
+            </sw-tabs-item>
+            <sw-tabs-item name="styling" :active-tab="active">
+                {{ $tc('sw-cms.elements.bowLogoSlider.config.tab.styling') }}
+            </sw-tabs-item>
+        </template>
+
+        <template #content="{ active }">
+            
+            {# === MEDIA TAB === #}
+            <sw-container v-if="active === 'media'" columns="1fr" gap="20px">
+                
+                {# Media List Selection - Standard Shopware Component #}
+                <sw-media-list-selection-v2
+                    :entity-media-items="mediaItems"
+                    :entity="entity"
+                    :upload-tag="uploadTag"
+                    :default-folder-name="defaultFolderName"
+                    @upload-finish="onImageUpload"
+                    @item-remove="onItemRemove"
+                    @open-sidebar="onOpenMediaModal"
+                    @item-sort="onItemSort"
+                />
+                
+                {# Upload Listener #}
+                <sw-upload-listener
+                    :upload-tag="uploadTag"
+                    auto-upload
+                    @media-upload-finish="onImageUpload"
+                />
+                
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.openInNewTab')"
+                    :value="element.config.openInNewTab.value"
+                    @update:value="onInputChange('openInNewTab', $event)"
+                />
+            </sw-container>
+            
+            {# === LAYOUT TAB === #}
+            <sw-container v-if="active === 'layout'" columns="1fr" gap="20px">
+                
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.displayMode')"
+                    :options="displayModeOptions"
+                    :value="element.config.displayMode.value"
+                    @update:value="onInputChange('displayMode', $event)"
+                />
+                
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.logoHeight')"
+                    :options="logoHeightOptions"
+                    :value="element.config.logoHeight.value"
+                    @update:value="onInputChange('logoHeight', $event)"
+                />
+                
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.logoMaxWidth')"
+                    :value="element.config.logoMaxWidth.value"
+                    @update:value="onInputChange('logoMaxWidth', $event)"
+                    help-text="z.B. 180px, 200px"
+                />
+                
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.objectFit')"
+                    :options="objectFitOptions"
+                    :value="element.config.objectFit.value"
+                    @update:value="onInputChange('objectFit', $event)"
+                />
+                
+                <h4>{{ $tc('sw-cms.elements.bowLogoSlider.config.section.responsive') }}</h4>
+                
+                <sw-container columns="1fr 1fr 1fr" gap="16px">
+                    <sw-single-select
+                        :label="$tc('sw-cms.elements.bowLogoSlider.config.label.logosPerRow')"
+                        :options="logosPerRowOptions"
+                        :value="element.config.logosPerRow.value"
+                        @update:value="onInputChange('logosPerRow', $event)"
+                    />
+                    <sw-single-select
+                        :label="$tc('sw-cms.elements.bowLogoSlider.config.label.logosPerRowTablet')"
+                        :options="logosPerRowOptions"
+                        :value="element.config.logosPerRowTablet.value"
+                        @update:value="onInputChange('logosPerRowTablet', $event)"
+                    />
+                    <sw-single-select
+                        :label="$tc('sw-cms.elements.bowLogoSlider.config.label.logosPerRowMobile')"
+                        :options="logosPerRowOptions"
+                        :value="element.config.logosPerRowMobile.value"
+                        @update:value="onInputChange('logosPerRowMobile', $event)"
+                    />
+                </sw-container>
+                
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.logoGap')"
+                    :value="element.config.logoGap.value"
+                    @update:value="onInputChange('logoGap', $event)"
+                    help-text="z.B. 32px, 2rem"
+                />
+            </sw-container>
+            
+            {# === ANIMATION TAB === #}
+            <sw-container v-if="active === 'animation'" columns="1fr" gap="20px">
+                
+                <sw-alert v-if="!isSliderMode" variant="info">
+                    {{ $tc('sw-cms.elements.bowLogoSlider.config.staticModeInfo') }}
+                </sw-alert>
+                
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.autoplay')"
+                    :value="element.config.autoplay.value"
+                    @update:value="onInputChange('autoplay', $event)"
+                    :disabled="!isSliderMode"
+                />
+                
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.speed')"
+                    :options="speedOptions"
+                    :value="element.config.speed.value"
+                    @update:value="onInputChange('speed', $event)"
+                    :disabled="!isSliderMode || !element.config.autoplay.value"
+                />
+                
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.pauseOnHover')"
+                    :value="element.config.pauseOnHover.value"
+                    @update:value="onInputChange('pauseOnHover', $event)"
+                    :disabled="!isSliderMode"
+                />
+                
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.transitionDuration')"
+                    :value="element.config.transitionDuration.value"
+                    @update:value="onInputChange('transitionDuration', $event)"
+                    help-text="z.B. 300ms, 0.5s"
+                    :disabled="!isSliderMode"
+                />
+                
+                <h4>{{ $tc('sw-cms.elements.bowLogoSlider.config.section.navigation') }}</h4>
+                
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.showNavigation')"
+                    :value="element.config.showNavigation.value"
+                    @update:value="onInputChange('showNavigation', $event)"
+                    :disabled="!isSliderMode"
+                />
+                
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.showDots')"
+                    :value="element.config.showDots.value"
+                    @update:value="onInputChange('showDots', $event)"
+                    :disabled="!isSliderMode"
+                />
+            </sw-container>
+            
+            {# === HOVER TAB === #}
+            <sw-container v-if="active === 'hover'" columns="1fr" gap="20px">
+                
+                <sw-single-select
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.hoverEffect')"
+                    :options="hoverEffectOptions"
+                    :value="element.config.hoverEffect.value"
+                    @update:value="onInputChange('hoverEffect', $event)"
+                />
+                
+                <sw-switch-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.grayscale')"
+                    :value="element.config.grayscale.value"
+                    @update:value="onInputChange('grayscale', $event)"
+                    :help-text="$tc('sw-cms.elements.bowLogoSlider.config.help.grayscale')"
+                />
+                
+                <sw-text-field
+                    v-if="element.config.hoverEffect.value === 'scale'"
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.hoverScale')"
+                    :value="element.config.hoverScale.value"
+                    @update:value="onInputChange('hoverScale', $event)"
+                    help-text="z.B. 1.05, 1.1, 1.15"
+                />
+                
+                <sw-text-field
+                    v-if="element.config.hoverEffect.value === 'opacity'"
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.hoverOpacity')"
+                    :value="element.config.hoverOpacity.value"
+                    @update:value="onInputChange('hoverOpacity', $event)"
+                    help-text="z.B. 0.7, 0.8"
+                />
+            </sw-container>
+            
+            {# === STYLING TAB === #}
+            <sw-container v-if="active === 'styling'" columns="1fr" gap="20px">
+                
+                <sw-colorpicker
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.backgroundColor')"
+                    :value="element.config.backgroundColor.value"
+                    @update:value="onInputChange('backgroundColor', $event)"
+                />
+                
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.padding')"
+                    :value="element.config.padding.value"
+                    @update:value="onInputChange('padding', $event)"
+                    help-text="z.B. 20px 0, 1rem 2rem"
+                />
+                
+                <sw-text-field
+                    :label="$tc('sw-cms.elements.bowLogoSlider.config.label.borderRadius')"
+                    :value="element.config.borderRadius.value"
+                    @update:value="onInputChange('borderRadius', $event)"
+                    help-text="z.B. 8px, 1rem"
+                />
+            </sw-container>
+            
+        </template>
+    </sw-tabs>
+    {% endblock %}
+    
+    {# Media Modal - Exakt wie im image-slider #}
+    <sw-media-modal-v2
+        v-if="mediaModalIsOpen"
+        variant="full"
+        :caption="$tc('sw-cms.elements.general.config.caption.mediaUpload')"
+        :entity-context="cmsPageState.entityName"
+        :initial-folder-id="cmsPageState.defaultMediaFolderId"
+        @media-upload-remove-image="onItemRemove"
+        @media-modal-selection-change="onMediaSelectionChange"
+        @modal-close="onCloseMediaModal"
+    />
+    
+</div>
+{% endblock %}

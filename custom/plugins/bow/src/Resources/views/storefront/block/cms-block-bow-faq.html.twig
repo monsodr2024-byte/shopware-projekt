@@ -1,0 +1,8 @@
+{% block block_bow_faq %}
+    <div class="cms-block-bow-faq">
+        {% block block_bow_faq_slot_faq %}
+            {% set element = block.slots.getSlot('faq') %}
+            {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { 'element': element } %}
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,58 @@
+.sw-cms-el-bow-faq {
+    padding: 20px;
+    background: var(--bow-faq-container-bg, transparent);
+    border-radius: var(--bow-faq-container-radius, 0);
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--bow-faq-item-spacing, 12px);
+    }
+
+    &__item {
+        background: var(--bow-faq-item-bg, #ffffff);
+        border: var(--bow-faq-item-border-width, 1px) solid var(--bow-faq-item-border, #e5e7eb);
+        border-radius: var(--bow-faq-item-radius, 12px);
+        overflow: hidden;
+    }
+
+    &__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        cursor: default;
+
+        &-text {
+            font-size: var(--bow-faq-question-size, 1.1rem);
+            font-weight: var(--bow-faq-question-weight, 600);
+            color: var(--bow-faq-question-color, #1a1a1a);
+        }
+    }
+
+    &__icon {
+        color: #6b7280;
+        transition: transform 0.3s ease;
+    }
+
+    &__answer {
+        padding: 0 20px 16px 20px;
+
+        p {
+            margin: 0;
+            font-size: var(--bow-faq-answer-size, 1rem);
+            color: var(--bow-faq-answer-color, #4b5563);
+            line-height: 1.6;
+        }
+    }
+
+    &__empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: #6b7280;
+
+        p {
+            margin: 12px 0 0;
+        }
+    }
+}

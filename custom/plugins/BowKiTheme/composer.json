@@ -1,0 +1,21 @@
+{
+  "name": "swag/theme-skeleton",
+  "description": "Theme skeleton plugin",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "BowKiTheme\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BowKiTheme\\BowKiTheme",
+    "label": {
+      "de-DE": "Theme BowKiTheme plugin",
+      "en-GB": "Theme BowKiTheme plugin"
+    },
+    "shopware-plugin-view-namespace": {
+      "BowKiTheme": "Resources/views"
+    }
+  }
+}

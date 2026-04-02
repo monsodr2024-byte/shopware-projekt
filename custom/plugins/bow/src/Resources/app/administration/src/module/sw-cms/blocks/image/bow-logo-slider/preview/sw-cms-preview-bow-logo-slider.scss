@@ -1,0 +1,14 @@
+.sw-cms-preview-bow-logo-slider {
+  align-items: center;
+  display: flex;
+  grid-template-columns: 20px 1fr 20px;
+  grid-gap: 5px;
+
+  .logo {
+    flex: 1 0 0;
+    height: 32px;
+    margin: 12px 8px;
+    background: #2c2c2c;
+    border-radius: 6px;
+  }
+}

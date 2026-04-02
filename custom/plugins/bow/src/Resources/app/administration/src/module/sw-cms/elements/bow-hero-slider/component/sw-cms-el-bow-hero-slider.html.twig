@@ -1,0 +1,91 @@
+{% block sw_cms_element_bow_hero_slider %}
+<div class="sw-cms-el-bow-hero-slider">
+    <div class="bow-hero-slider__container" :style="containerStyles">
+        
+        {# Background Image Preview #}
+        <div v-if="currentSlide.backgroundType === 'image' && currentSlide.backgroundMediaId" 
+             class="bow-hero-slider__bg">
+        </div>
+        
+        {# Overlay #}
+        <div v-if="currentSlide.overlayEnabled" 
+             class="bow-hero-slider__overlay"
+             :style="{ backgroundColor: currentSlide.overlayColor }">
+        </div>
+        
+        {# Content #}
+        <div class="bow-hero-slider__content" :style="{ alignItems: currentSlide.contentAlignment === 'center' ? 'center' : (currentSlide.contentAlignment === 'right' ? 'flex-end' : 'flex-start') }">
+            
+            {# Subheadline #}
+            <div v-if="currentSlide.subheadline" 
+                 class="bow-hero-slider__subheadline"
+                 :style="subheadlineStyles">
+                {{ currentSlide.subheadline }}
+            </div>
+            
+            {# Headline #}
+            <div class="bow-hero-slider__headline" :style="headlineStyles">
+                {{ currentSlide.headline || 'Ihre Überschrift' }}
+                <span v-if="currentSlide.animatedWords" 
+                      class="bow-hero-slider__animated-word"
+                      :style="{ color: element.config.animatedWordColor.value }">
+                    {{ currentSlide.animatedWords.split(',')[0] }}
+                </span>
+            </div>
+            
+            {# Description #}
+            <div v-if="currentSlide.description" 
+                 class="bow-hero-slider__description"
+                 :style="descriptionStyles">
+                {{ currentSlide.description }}
+            </div>
+            
+            {# USPs Preview #}
+            <div v-if="currentSlide.usps && currentSlide.usps.length" 
+                 class="bow-hero-slider__usps"
+                 :class="'bow-hero-slider__usps--' + (element.config.uspLayout.value || 'horizontal')">
+                <div v-for="usp in currentSlide.usps" :key="usp.id" class="bow-hero-slider__usp">
+                    <span class="bow-hero-slider__usp-icon" :style="{ color: element.config.uspIconColor.value }">✓</span>
+                    <span class="bow-hero-slider__usp-text" :style="{ color: element.config.uspTextColor.value }">{{ usp.text }}</span>
+                </div>
+            </div>
+            
+            {# List Preview #}
+            <ul v-if="currentSlide.listItems && currentSlide.listItems.length" 
+                class="bow-hero-slider__list"
+                :class="'bow-hero-slider__list--' + (currentSlide.listStyle || 'check')">
+                <li v-for="item in currentSlide.listItems" :key="item.id" :style="{ color: element.config.listTextColor.value }">
+                    {{ item.text }}
+                </li>
+            </ul>
+            
+            {# Buttons Preview #}
+            <div v-if="currentSlide.buttons && currentSlide.buttons.length" class="bow-hero-slider__buttons">
+                <span v-for="btn in currentSlide.buttons" 
+                      :key="btn.id" 
+                      class="bow-hero-slider__button"
+                      :class="'bow-hero-slider__button--' + btn.variant"
+                      :style="btn.variant === 'primary' ? { backgroundColor: element.config.buttonPrimaryBg.value, color: element.config.buttonPrimaryColor.value } : { borderColor: element.config.buttonSecondaryBorder.value, color: element.config.buttonSecondaryColor.value }">
+                    {{ btn.text || 'Button' }}
+                </span>
+            </div>
+            
+            {# Trust Badge Preview #}
+            <div v-if="currentSlide.trustBadgeEnabled" class="bow-hero-slider__trust">
+                <span class="bow-hero-slider__trust-stars">★★★★★</span>
+                <span class="bow-hero-slider__trust-rating">{{ currentSlide.trustRating }}/5</span>
+                <span class="bow-hero-slider__trust-count">({{ currentSlide.trustCount }} {{ currentSlide.trustText }})</span>
+            </div>
+        </div>
+        
+        {# Slider Indicators #}
+        <div v-if="sliderEnabled && slides.length > 1" class="bow-hero-slider__pagination">
+            <span v-for="(slide, index) in slides" 
+                  :key="slide.id" 
+                  class="bow-hero-slider__pagination-dot"
+                  :class="{ 'active': index === 0 }">
+            </span>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% block block_bow_profile %}
+    <div class="cms-block-bow-profile">
+        {% block block_bow_profile_slot_profile %}
+            {% set element = block.slots.getSlot('profile') %}
+            {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { 'element': element } %}
+        {% endblock %}
+    </div>
+{% endblock %}

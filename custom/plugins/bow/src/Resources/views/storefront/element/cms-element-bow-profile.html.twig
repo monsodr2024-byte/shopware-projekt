@@ -1,0 +1,595 @@
+{% block element_bow_profile %}
+{# BOW Profile Element - Modernes Profil mit Google Schema Markup #}
+
+{% set config = element.config %}
+
+{# Media kommt vom BowProfileCmsElementResolver #}
+{% set media = element.data.media %}
+
+{# === Person Data === #}
+{% set personName = config.personName.value|default('') %}
+{% set personName = personName != '' ? personName : 'Name' %}
+{% set personAlternateName = config.personAlternateName.value|default('') %}
+{% set personDescription = config.personDescription.value|default('') %}
+{% set personBio = config.personBio.value|default('') %}
+{% set personEmail = config.personEmail.value|default('') %}
+{% set personPhone = config.personPhone.value|default('') %}
+{% set personWebsite = config.personWebsite.value|default('') %}
+{% set personIdentifier = config.personIdentifier.value|default('') %}
+
+{# === Social Links === #}
+{# Die Daten kommen vom BowProfileCmsElementResolver als Array #}
+{% set socialLinks = element.data.socialLinks|default([]) %}
+
+{# === Schema Type === #}
+{# 'none' = Kein Schema, 'profilePage' = Hauptprofil der Seite (nur 1x!), 'person' = Einfaches Person-Schema #}
+{% set schemaType = config.schemaType.value|default('') %}
+{% set schemaType = schemaType != '' ? schemaType : 'none' %}
+
+{# === Layout === #}
+{% set layoutType = config.layoutType.value|default('') %}
+{% set layoutType = layoutType != '' ? layoutType : 'card' %}
+{% set contentAlignment = config.contentAlignment.value|default('') %}
+{% set contentAlignment = contentAlignment != '' ? contentAlignment : 'center' %}
+{% set imagePosition = config.imagePosition.value|default('') %}
+{% set imagePosition = imagePosition != '' ? imagePosition : 'top' %}
+{% set imageFocusPoint = config.imageFocusPoint.value|default('') %}
+{% set imageFocusPoint = imageFocusPoint != '' ? imageFocusPoint : 'top center' %}
+
+{# === Avatar Settings === #}
+{% set avatarSize = config.avatarSize.value|default('') %}
+{% set avatarSize = avatarSize != '' ? avatarSize : '120px' %}
+{% set avatarBorderWidth = config.avatarBorderWidth.value|default('') %}
+{% set avatarBorderWidth = avatarBorderWidth != '' ? avatarBorderWidth : '4px' %}
+{% set avatarBorderColor = config.avatarBorderColor.value|default('') %}
+{% set avatarBorderColor = avatarBorderColor != '' ? avatarBorderColor : '#0a74da' %}
+
+{# === Hero Settings === #}
+{% set heroHeight = config.heroHeight.value|default('') %}
+{% set heroHeight = heroHeight != '' ? heroHeight : '400px' %}
+{% set heroImagePosition = config.heroImagePosition.value|default('') %}
+{% set heroImagePosition = heroImagePosition != '' ? heroImagePosition : 'center center' %}
+
+{# === Overlay === #}
+{% set overlayEnabled = config.overlayEnabled.value ?? true %}
+{% set overlayColor = config.overlayColor.value|default('') %}
+{% set overlayColor = overlayColor != '' ? overlayColor : 'rgba(0, 0, 0, 0.5)' %}
+{% set overlayGradient = config.overlayGradient.value|default('') %}
+
+{# === Container Styling === #}
+{% set containerBg = config.containerBackgroundColor.value|default('') %}
+{% set containerBg = containerBg != '' ? containerBg : '#ffffff' %}
+{% set containerPadding = config.containerPadding.value|default('') %}
+{% set containerPadding = containerPadding != '' ? containerPadding : '32px' %}
+{% set containerRadius = config.containerBorderRadius.value|default('') %}
+{% set containerRadius = containerRadius != '' ? containerRadius : '16px' %}
+{% set containerBorderWidth = config.containerBorderWidth.value|default('') %}
+{% set containerBorderWidth = containerBorderWidth != '' ? containerBorderWidth : '0' %}
+{% set containerBorderColor = config.containerBorderColor.value|default('') %}
+{% set containerBorderColor = containerBorderColor != '' ? containerBorderColor : '#e5e7eb' %}
+{% set containerShadow = config.containerShadow.value|default('') %}
+{% set containerShadow = containerShadow != '' ? containerShadow : '0 4px 20px rgba(0, 0, 0, 0.08)' %}
+
+{# === Typography - Name === #}
+{% set nameColor = config.nameColor.value|default('') %}
+{% set nameColor = nameColor != '' ? nameColor : '#1a1a1a' %}
+{% set nameFontSize = config.nameFontSize.value|default('') %}
+{% set nameFontSize = nameFontSize != '' ? nameFontSize : '1.75rem' %}
+{% set nameFontWeight = config.nameFontWeight.value|default('') %}
+{% set nameFontWeight = nameFontWeight != '' ? nameFontWeight : '700' %}
+
+{# === Typography - Role === #}
+{% set roleColor = config.roleColor.value|default('') %}
+{% set roleColor = roleColor != '' ? roleColor : '#0a74da' %}
+{% set roleFontSize = config.roleFontSize.value|default('') %}
+{% set roleFontSize = roleFontSize != '' ? roleFontSize : '1rem' %}
+{% set roleFontWeight = config.roleFontWeight.value|default('') %}
+{% set roleFontWeight = roleFontWeight != '' ? roleFontWeight : '600' %}
+
+{# === Typography - Bio === #}
+{% set bioColor = config.bioColor.value|default('') %}
+{% set bioColor = bioColor != '' ? bioColor : '#4b5563' %}
+{% set bioFontSize = config.bioFontSize.value|default('') %}
+{% set bioFontSize = bioFontSize != '' ? bioFontSize : '1rem' %}
+{% set bioLineHeight = config.bioLineHeight.value|default('') %}
+{% set bioLineHeight = bioLineHeight != '' ? bioLineHeight : '1.6' %}
+
+{# === Contact Styling === #}
+{% set contactColor = config.contactColor.value|default('') %}
+{% set contactColor = contactColor != '' ? contactColor : '#6b7280' %}
+{% set contactIconColor = config.contactIconColor.value|default('') %}
+{% set contactIconColor = contactIconColor != '' ? contactIconColor : '#0a74da' %}
+
+{# === Social Icons === #}
+{% set socialIconSize = config.socialIconSize.value|default('') %}
+{% set socialIconSize = socialIconSize != '' ? socialIconSize : '24px' %}
+{% set socialIconColor = config.socialIconColor.value|default('') %}
+{% set socialIconColor = socialIconColor != '' ? socialIconColor : '#6b7280' %}
+{% set socialIconColorHover = config.socialIconColorHover.value|default('') %}
+{% set socialIconColorHover = socialIconColorHover != '' ? socialIconColorHover : '#0a74da' %}
+{% set socialIconBackground = config.socialIconBackground.value|default('') %}
+{% set socialIconBackground = socialIconBackground != '' ? socialIconBackground : 'transparent' %}
+{% set socialIconBackgroundHover = config.socialIconBackgroundHover.value|default('') %}
+{% set socialIconBackgroundHover = socialIconBackgroundHover != '' ? socialIconBackgroundHover : 'rgba(10, 116, 218, 0.1)' %}
+{% set socialIconBorderRadius = config.socialIconBorderRadius.value|default('') %}
+{% set socialIconBorderRadius = socialIconBorderRadius != '' ? socialIconBorderRadius : '50%' %}
+
+{# === Hover Effects === #}
+{% set hoverTransition = config.hoverTransition.value|default('') %}
+{% set hoverTransition = hoverTransition != '' ? hoverTransition : '0.3s' %}
+{% set hoverScale = config.hoverScale.value|default('') %}
+{% set hoverScale = hoverScale != '' ? hoverScale : '1' %}
+{% set hoverShadow = config.hoverShadow.value|default('') %}
+
+{# === Unique ID === #}
+{% set elementId = 'bow-profile-' ~ random() %}
+
+{# === SCHEMA MARKUP === #}
+{# 
+   ProfilePage = Diese Seite ist ein Profil für genau EINE Person (Hauptprofil)
+   Person = Einfaches Person-Schema (kann mehrfach auf einer Seite vorkommen)
+#}
+
+{% if schemaType == 'profilePage' %}
+{# ProfilePage Schema - NUR für das Hauptprofil der Seite verwenden! #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "dateCreated": "{{ "now"|date("c") }}",
+    "dateModified": "{{ "now"|date("c") }}",
+    "mainEntity": {
+        "@type": "Person",
+        "@id": "#profile-{{ personIdentifier ?: personName|slug }}",
+        "name": {{ personName|json_encode|raw }}
+        {% if personAlternateName %},
+        "alternateName": {{ personAlternateName|json_encode|raw }}
+        {% endif %}
+        {% if personIdentifier %},
+        "identifier": {{ personIdentifier|json_encode|raw }}
+        {% endif %}
+        {% if personDescription %},
+        "jobTitle": {{ personDescription|json_encode|raw }}
+        {% endif %}
+        {% if personBio %},
+        "description": {{ personBio|striptags|json_encode|raw }}
+        {% endif %}
+        {% if media and media.url %},
+        "image": "{{ media.url }}"
+        {% endif %}
+        {% if personEmail %},
+        "email": {{ personEmail|json_encode|raw }}
+        {% endif %}
+        {% if personPhone %},
+        "telephone": {{ personPhone|json_encode|raw }}
+        {% endif %}
+        {% if personWebsite %},
+        "url": {{ personWebsite|json_encode|raw }}
+        {% endif %}
+        {% if socialLinks|length > 0 %},
+        "sameAs": [
+            {% for link in socialLinks %}
+            {{ link.url|json_encode|raw }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
+        {% endif %}
+    }
+}
+</script>
+{% elseif schemaType == 'person' %}
+{# Einfaches Person Schema - Für zusätzliche Profile auf einer Seite #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "#person-{{ personIdentifier ?: personName|slug }}",
+    "name": {{ personName|json_encode|raw }}
+    {% if personAlternateName %},
+    "alternateName": {{ personAlternateName|json_encode|raw }}
+    {% endif %}
+    {% if personDescription %},
+    "jobTitle": {{ personDescription|json_encode|raw }}
+    {% endif %}
+    {% if personBio %},
+    "description": {{ personBio|striptags|json_encode|raw }}
+    {% endif %}
+    {% if media and media.url %},
+    "image": "{{ media.url }}"
+    {% endif %}
+    {% if personEmail %},
+    "email": {{ personEmail|json_encode|raw }}
+    {% endif %}
+    {% if personPhone %},
+    "telephone": {{ personPhone|json_encode|raw }}
+    {% endif %}
+    {% if personWebsite %},
+    "url": {{ personWebsite|json_encode|raw }}
+    {% endif %}
+    {% if socialLinks|length > 0 %},
+    "sameAs": [
+        {% for link in socialLinks %}
+        {{ link.url|json_encode|raw }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+    {% endif %}
+}
+</script>
+{% endif %}
+
+<style>
+/* === BOW Profile Element Styles === */
+#{{ elementId }} {
+    width: 100%;
+}
+
+#{{ elementId }} .bow-profile {
+    width: 100%;
+    background: {{ containerBg }};
+    border-radius: {{ containerRadius }};
+    border: {{ containerBorderWidth }} solid {{ containerBorderColor }};
+    box-shadow: {{ containerShadow }};
+    overflow: hidden;
+    transition: transform {{ hoverTransition }}, box-shadow {{ hoverTransition }};
+}
+
+{% if hoverScale != '1' or hoverShadow %}
+#{{ elementId }} .bow-profile:hover {
+    {% if hoverScale != '1' %}transform: scale({{ hoverScale }});{% endif %}
+    {% if hoverShadow %}box-shadow: {{ hoverShadow }};{% endif %}
+}
+{% endif %}
+
+/* === Avatar Layout === */
+#{{ elementId }} .bow-profile--avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: {{ contentAlignment }};
+    text-align: {{ contentAlignment }};
+    padding: {{ containerPadding }};
+}
+
+#{{ elementId }} .bow-profile__avatar {
+    width: {{ avatarSize }};
+    height: {{ avatarSize }};
+    border-radius: 50%;
+    border: {{ avatarBorderWidth }} solid {{ avatarBorderColor }};
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: 20px;
+}
+
+#{{ elementId }} .bow-profile__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ imageFocusPoint }};
+}
+
+#{{ elementId }} .bow-profile__avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+#{{ elementId }} .bow-profile__avatar-placeholder svg {
+    width: 50%;
+    height: 50%;
+}
+
+/* === Card Layout === */
+#{{ elementId }} .bow-profile--card {
+    display: flex;
+    flex-direction: {{ imagePosition == 'left' ? 'row' : (imagePosition == 'right' ? 'row-reverse' : 'column') }};
+}
+
+#{{ elementId }} .bow-profile--card .bow-profile__image-wrapper {
+    {% if imagePosition == 'top' %}
+    width: 100%;
+    aspect-ratio: 16/9;
+    {% else %}
+    width: 40%;
+    min-height: 250px;
+    {% endif %}
+    overflow: hidden;
+}
+
+#{{ elementId }} .bow-profile--card .bow-profile__image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ imageFocusPoint }};
+}
+
+#{{ elementId }} .bow-profile--card .bow-profile__content {
+    {% if imagePosition != 'top' %}
+    flex: 1;
+    {% endif %}
+    padding: {{ containerPadding }};
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: {{ contentAlignment }};
+    {% if contentAlignment == 'center' %}align-items: center;{% elseif contentAlignment == 'right' %}align-items: flex-end;{% endif %}
+}
+
+/* === Hero Layout === */
+#{{ elementId }} .bow-profile--hero {
+    position: relative;
+    min-height: {{ heroHeight }};
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+}
+
+#{{ elementId }} .bow-profile__hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: {{ heroImagePosition }};
+}
+
+#{{ elementId }} .bow-profile__overlay {
+    position: absolute;
+    inset: 0;
+    {% if overlayGradient %}
+    background: {{ overlayGradient }};
+    {% else %}
+    background: {{ overlayColor }};
+    {% endif %}
+}
+
+#{{ elementId }} .bow-profile--hero .bow-profile__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: {{ containerPadding }};
+    text-align: {{ contentAlignment }};
+    {% if contentAlignment == 'center' %}align-items: center;{% elseif contentAlignment == 'right' %}align-items: flex-end;{% endif %}
+    display: flex;
+    flex-direction: column;
+}
+
+#{{ elementId }} .bow-profile--hero .bow-profile__name,
+#{{ elementId }} .bow-profile--hero .bow-profile__role,
+#{{ elementId }} .bow-profile--hero .bow-profile__bio,
+#{{ elementId }} .bow-profile--hero .bow-profile__contact {
+    color: #ffffff;
+}
+
+#{{ elementId }} .bow-profile--hero .bow-profile__contact-icon {
+    color: #ffffff;
+}
+
+/* === Content Styling === */
+#{{ elementId }} .bow-profile__name {
+    margin: 0 0 8px;
+    font-size: {{ nameFontSize }};
+    font-weight: {{ nameFontWeight }};
+    color: {{ nameColor }};
+    line-height: 1.2;
+}
+
+#{{ elementId }} .bow-profile__role {
+    margin: 0 0 16px;
+    font-size: {{ roleFontSize }};
+    font-weight: {{ roleFontWeight }};
+    color: {{ roleColor }};
+}
+
+#{{ elementId }} .bow-profile__bio {
+    margin: 0 0 20px;
+    font-size: {{ bioFontSize }};
+    line-height: {{ bioLineHeight }};
+    color: {{ bioColor }};
+    max-width: 600px;
+}
+
+/* === Contact Info === */
+#{{ elementId }} .bow-profile__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: {{ contactColor }};
+    font-size: 0.95rem;
+}
+
+#{{ elementId }} .bow-profile__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#{{ elementId }} .bow-profile__contact-icon {
+    color: {{ contactIconColor }};
+    width: 18px;
+    height: 18px;
+}
+
+#{{ elementId }} .bow-profile__contact a {
+    color: inherit;
+    text-decoration: none;
+    transition: color {{ hoverTransition }};
+}
+
+#{{ elementId }} .bow-profile__contact a:hover {
+    color: {{ contactIconColor }};
+}
+
+/* === Social Links === */
+#{{ elementId }} .bow-profile__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#{{ elementId }} .bow-profile__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc({{ socialIconSize }} + 16px);
+    height: calc({{ socialIconSize }} + 16px);
+    border-radius: {{ socialIconBorderRadius }};
+    background: {{ socialIconBackground }};
+    color: {{ socialIconColor }};
+    transition: background {{ hoverTransition }}, color {{ hoverTransition }}, transform {{ hoverTransition }};
+}
+
+#{{ elementId }} .bow-profile__social-link:hover {
+    background: {{ socialIconBackgroundHover }};
+    color: {{ socialIconColorHover }};
+    transform: translateY(-2px);
+}
+
+#{{ elementId }} .bow-profile__social-link svg {
+    width: {{ socialIconSize }};
+    height: {{ socialIconSize }};
+}
+
+/* === Placeholder === */
+#{{ elementId }} .bow-profile__image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+#{{ elementId }} .bow-profile__image-placeholder svg {
+    width: 64px;
+    height: 64px;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    #{{ elementId }} .bow-profile--card {
+        flex-direction: column;
+    }
+    
+    #{{ elementId }} .bow-profile--card .bow-profile__image-wrapper {
+        width: 100%;
+        aspect-ratio: 16/9;
+        min-height: auto;
+    }
+    
+    #{{ elementId }} .bow-profile__name {
+        font-size: calc({{ nameFontSize }} * 0.85);
+    }
+    
+    #{{ elementId }} .bow-profile__contact {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+
+<div id="{{ elementId }}" class="cms-element-bow-profile">
+    
+    {# === AVATAR LAYOUT === #}
+    {% if layoutType == 'avatar' %}
+    <div class="bow-profile bow-profile--avatar">
+        <div class="bow-profile__avatar">
+            {% if media and media.url %}
+                <img src="{{ media.url }}" alt="{{ personName }}" loading="lazy" />
+            {% else %}
+                <div class="bow-profile__avatar-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+                    </svg>
+                </div>
+            {% endif %}
+        </div>
+        
+        {% block bow_profile_content %}
+        <div class="bow-profile__content">
+            <h2 class="bow-profile__name">{{ personName }}</h2>
+            {% if personDescription %}
+                <p class="bow-profile__role">{{ personDescription }}</p>
+            {% endif %}
+            {% if personBio %}
+                <p class="bow-profile__bio">{{ personBio|raw }}</p>
+            {% endif %}
+            
+            {% if personEmail or personPhone or personWebsite %}
+            <div class="bow-profile__contact">
+                {% if personEmail %}
+                <div class="bow-profile__contact-item">
+                    <svg class="bow-profile__contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <a href="mailto:{{ personEmail }}">{{ personEmail }}</a>
+                </div>
+                {% endif %}
+                {% if personPhone %}
+                <div class="bow-profile__contact-item">
+                    <svg class="bow-profile__contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <a href="tel:{{ personPhone }}">{{ personPhone }}</a>
+                </div>
+                {% endif %}
+                {% if personWebsite %}
+                <div class="bow-profile__contact-item">
+                    <svg class="bow-profile__contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <a href="{{ personWebsite }}" target="_blank" rel="noopener">Website</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            {% if socialLinks|length > 0 %}
+            <div class="bow-profile__social">
+                {% for link in socialLinks %}
+                    {% if link.url %}
+                    <a href="{{ link.url }}" class="bow-profile__social-link" target="_blank" rel="noopener" title="{{ link.platform|capitalize }}">
+                        {{ include('@BowCmsElements/storefront/element/bow-profile/social-icon-' ~ link.platform ~ '.html.twig', ignore_missing = true) ?: include('@BowCmsElements/storefront/element/bow-profile/social-icon-default.html.twig') }}
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endblock %}
+    </div>
+    
+    {# === CARD LAYOUT === #}
+    {% elseif layoutType == 'card' %}
+    <div class="bow-profile bow-profile--card">
+        <div class="bow-profile__image-wrapper">
+            {% if media and media.url %}
+                <img src="{{ media.url }}" alt="{{ personName }}" loading="lazy" />
+            {% else %}
+                <div class="bow-profile__image-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+                    </svg>
+                </div>
+            {% endif %}
+        </div>
+        {{ block('bow_profile_content') }}
+    </div>
+    
+    {# === HERO LAYOUT === #}
+    {% elseif layoutType == 'hero' %}
+    <div class="bow-profile bow-profile--hero">
+        {% if media and media.url %}
+            <div class="bow-profile__hero-bg" style="background-image: url('{{ media.url }}');"></div>
+        {% endif %}
+        {% if overlayEnabled %}
+            <div class="bow-profile__overlay"></div>
+        {% endif %}
+        {{ block('bow_profile_content') }}
+    </div>
+    {% endif %}
+    
+</div>
+{% endblock %}

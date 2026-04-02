@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/sodtheme/administration/",
+  "entryPoints": {
+    "sod-theme": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/sodtheme/administration/assets/sod-theme-BP2-W7_r.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

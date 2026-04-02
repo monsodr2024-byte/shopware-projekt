@@ -1,0 +1,39 @@
+{% block component_cms_block_three_card %}
+    <div class="cms-block-three-card" style="display:flex; gap:20px;">
+
+        {% set left = block.slots.getSlot('left') %}
+        {% set center = block.slots.getSlot('center') %}
+        {% set right = block.slots.getSlot('right') %}
+
+        {% include '@SodTheme/storefront/component/card/card.html.twig' with {
+            image: left.data.image,
+            category: left.data.category,
+            title: left.data.title,
+            date: left.data.date,
+            location: left.data.location,
+            duration: left.data.duration,
+            price: left.data.price
+        } %}
+
+        {% include '@SodTheme/storefront/component/card/card.html.twig' with {
+            image: center.data.image,
+            category: center.data.category,
+            title: center.data.title,
+            date: center.data.date,
+            location: center.data.location,
+            duration: center.data.duration,
+            price: center.data.price
+        } %}
+
+        {% include '@SodTheme/storefront/component/card/card.html.twig' with {
+            image: right.data.image,
+            category: right.data.category,
+            title: right.data.title,
+            date: right.data.date,
+            location: right.data.location,
+            duration: right.data.duration,
+            price: right.data.price
+        } %}
+
+    </div>
+{% endblock %}

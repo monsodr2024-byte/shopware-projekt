@@ -1,0 +1,57 @@
+.sw-cms-el-bow-service-card {
+    min-height: 200px;
+
+    &__subtitle {
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 0.6rem;
+    }
+
+    &__title {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    &__text {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    &__link {
+        margin-top: auto;
+        padding-top: 1rem;
+        text-align: center;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    &__button {
+        margin-top: auto;
+        padding-top: 1rem;
+        text-align: center;
+        display: inline-block;
+        align-self: center;
+        padding: 0.45rem 1.4rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #fff;
+        border: 2px solid;
+        border-radius: 2rem;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    &__card-image {
+        width: 100%;
+        margin-bottom: 0.75rem;
+
+        img {
+            width: 100%;
+            border-radius: 0.5rem;
+            display: block;
+        }
+    }
+}

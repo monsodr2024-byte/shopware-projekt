@@ -1,0 +1,90 @@
+.sw-cms-el-preview-bow-hero-slider {
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+    border-radius: 4px;
+
+    .bow-hero-preview {
+        text-align: center;
+    }
+
+    .bow-hero-preview__subheadline {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666;
+        margin-bottom: 4px;
+    }
+
+    .bow-hero-preview__headline {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 6px;
+    }
+
+    .bow-hero-preview__animated {
+        color: #0066cc;
+    }
+
+    .bow-hero-preview__description {
+        font-size: 10px;
+        color: #666;
+        margin-bottom: 8px;
+    }
+
+    .bow-hero-preview__usps {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        font-size: 9px;
+        color: #333;
+        margin-bottom: 10px;
+
+        span {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+    }
+
+    .bow-hero-preview__buttons {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .bow-hero-preview__button {
+        padding: 4px 10px;
+        font-size: 9px;
+        border-radius: 3px;
+
+        &--primary {
+            background: #0066cc;
+            color: #fff;
+        }
+
+        &--secondary {
+            background: transparent;
+            border: 1px solid #0066cc;
+            color: #0066cc;
+        }
+    }
+
+    .bow-hero-preview__pagination {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+
+        span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+
+            &.active {
+                background: rgba(0, 0, 0, 0.6);
+            }
+        }
+    }
+}

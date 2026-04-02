@@ -1,0 +1,310 @@
+{
+    "sw-cms": {
+        "elements": {
+            "bow-txt-slider": {
+                "label": "BOW Text Slider"
+            },
+            "bow-linked-box": {
+                "config": {
+                    "title": "Title",
+                    "content": "Description"
+                }
+            },
+            "bowLogoSlider": {
+                "label": "BOW Logo Slider",
+                "config": {
+                    "tab": {
+                        "media": "Media",
+                        "layout": "Layout",
+                        "animation": "Animation",
+                        "hover": "Hover Effects",
+                        "styling": "Styling"
+                    },
+                    "label": {
+                        "logos": "Logos",
+                        "logoUrl": "Link URL",
+                        "displayMode": "Display Mode",
+                        "logoHeight": "Logo Height",
+                        "logoMaxWidth": "Max Width",
+                        "objectFit": "Image Fit",
+                        "logosPerRowDesktop": "Logos per Row (Desktop)",
+                        "logosPerRowTablet": "Logos per Row (Tablet)",
+                        "logosPerRowMobile": "Logos per Row (Mobile)",
+                        "gap": "Gap",
+                        "autoplay": "Autoplay",
+                        "speed": "Speed (ms)",
+                        "pauseOnHover": "Pause on Hover",
+                        "transitionDuration": "Transition Duration (ms)",
+                        "loop": "Loop",
+                        "hoverEffect": "Hover Effect",
+                        "grayscale": "Grayscale (color on hover)",
+                        "hoverScale": "Zoom Factor",
+                        "showNavigation": "Show Navigation Arrows",
+                        "showDots": "Show Dots",
+                        "backgroundColor": "Background Color",
+                        "padding": "Padding",
+                        "borderRadius": "Border Radius",
+                        "openInNewTab": "Open Links in New Tab"
+                    },
+                    "displayMode": {
+                        "slider": "Slider",
+                        "carousel": "Carousel (Endless)",
+                        "static": "Static Grid"
+                    },
+                    "objectFit": {
+                        "contain": "Contain",
+                        "cover": "Cover",
+                        "fill": "Fill",
+                        "scaleDown": "Scale Down"
+                    },
+                    "hoverEffect": {
+                        "none": "No Effect",
+                        "scale": "Zoom",
+                        "opacity": "Opacity",
+                        "shadow": "Shadow",
+                        "lift": "Lift"
+                    },
+                    "placeholder": {
+                        "logoUrl": "https://example.com"
+                    },
+                    "helpText": {
+                        "grayscale": "Logos are displayed in grayscale and shown in color on hover",
+                        "carousel": "Endless scrolling carousel, ideal for many logos",
+                        "logoHeight": "Fixed height for all logos (40-150px)"
+                    }
+                }
+            },
+            "bowServiceCard": {
+                "label": "BOW Service Card",
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "icon": "Icon",
+                        "colors": "Colors",
+                        "layout": "Layout"
+                    },
+                    "label": {
+                        "title": "Title",
+                        "subtitle": "Subtitle / Category",
+                        "content": "Description",
+                        "url": "Link URL",
+                        "linkText": "Link Text",
+                        "linkStyle": "Display Style",
+                        "newTab": "Open in new tab",
+                        "iconType": "Icon Type",
+                        "iconPosition": "Icon Position",
+                        "iconEmoji": "Icon (Emoji)",
+                        "iconLucide": "Lucide Icon Name",
+                        "iconImage": "Icon (Image)",
+                        "iconSize": "Icon Size",
+                        "iconGradientStart": "Icon Color Start",
+                        "iconGradientEnd": "Icon Color End",
+                        "backgroundColor": "Background Color",
+                        "borderColor": "Border Color",
+                        "borderWidth": "Border Width",
+                        "borderRadius": "Border Radius",
+                        "shadowColor": "Shadow Color",
+                        "shadowSize": "Shadow Size",
+                        "hoverBorderColor": "Hover Border Color",
+                        "hoverShadowColor": "Hover Shadow Color",
+                        "titleColor": "Title Color",
+                        "subtitleColor": "Subtitle Color",
+                        "textColor": "Text Color",
+                        "linkColor": "Link Color",
+                        "cardHeight": "Card Height",
+                        "cardImageSource": "Image Source",
+                        "cardImageUpload": "Card Image",
+                        "cardImageCategory": "Select Category",
+                        "cardImagePosition": "Image Position",
+                        "cardImageHeight": "Image Height",
+                        "cardImageObjectFit": "Image Scaling"
+                    },
+                    "section": {
+                        "cardColors": "Card Colors",
+                        "textColors": "Text Colors"
+                    },
+                    "iconPosition": {
+                        "topLeft": "Top Left",
+                        "topRight": "Top Right",
+                        "inline": "Inline",
+                        "none": "No Icon"
+                    },
+                    "iconType": {
+                        "emoji": "Emoji",
+                        "lucide": "Lucide Icon",
+                        "image": "Image",
+                        "none": "No Icon"
+                    },
+                    "linkStyle": {
+                        "link": "Link (Text)",
+                        "button": "Button"
+                    },
+                    "cardImageSource": {
+                        "none": "No Image",
+                        "category": "Category Image",
+                        "custom": "Custom Image"
+                    },
+                    "cardImagePosition": {
+                        "aboveTitle": "Above Title",
+                        "betweenTitleText": "Between Title & Text",
+                        "belowText": "Below Title & Text"
+                    },
+                    "cardImageObjectFit": {
+                        "cover": "Cover",
+                        "contain": "Contain",
+                        "fill": "Fill"
+                    }
+                }
+            },
+            "bowHeadline": {
+                "label": "BOW Headline",
+                "config": {
+                    "tabs": {
+                        "content": "Content",
+                        "badge": "Badge",
+                        "headline": "Headline",
+                        "subline": "Subline",
+                        "divider": "Divider",
+                        "layout": "Layout"
+                    },
+                    "contentTitle": "Enter Texts",
+                    "badgeTitle": "Badge Settings",
+                    "headlineTitle": "Headline Styling",
+                    "sublineTitle": "Subline Styling",
+                    "dividerTitle": "Divider Styling",
+                    "layoutTitle": "Layout & Animation",
+                    "headlineText": "Headline",
+                    "headlineTextPlaceholder": "Enter your headline...",
+                    "headlineTag": "HTML Tag",
+                    "headlineColor": "Text Color",
+                    "sublineEnabled": "Enable Subline",
+                    "sublineText": "Subline Text",
+                    "sublineTextPlaceholder": "Additional text below the headline...",
+                    "sublineTag": "HTML Tag",
+                    "sublineColor": "Text Color",
+                    "sublineMaxWidth": "Maximum Width",
+                    "sublineMaxWidthHelp": "Limits width for better readability (e.g. 600px)",
+                    "sublineDisabledHint": "Enable the subline in the 'Content' tab to edit these settings.",
+                    "badgeEnabled": "Enable Badge",
+                    "badgeText": "Badge Text",
+                    "badgeTextPlaceholder": "e.g. NEW, TIP, HIGHLIGHT",
+                    "badgeIcon": "Badge Icon",
+                    "badgeTextColor": "Text Color",
+                    "badgeBackgroundColor": "Background Color",
+                    "badgeBorderEnabled": "Enable Border",
+                    "badgeBorderColor": "Border Color",
+                    "badgeBorderWidth": "Border Width",
+                    "badgeBorderRadius": "Border Radius",
+                    "badgeDisabledHint": "Enable the badge in the 'Content' tab to edit these settings.",
+                    "dividerEnabled": "Enable Divider",
+                    "dividerColor": "Color",
+                    "dividerGradient": "Use Gradient",
+                    "dividerWidth": "Width",
+                    "dividerHeight": "Thickness",
+                    "dividerBorderRadius": "Border Radius",
+                    "dividerSpacing": "Spacing",
+                    "dividerDisabledHint": "Enable the divider in the 'Content' tab to edit these settings.",
+                    "dividerPosition": {
+                        "label": "Position",
+                        "afterBadge": "After Badge",
+                        "afterHeadline": "After Headline",
+                        "afterSubline": "After Subline"
+                    },
+                    "colorType": {
+                        "label": "Color Type",
+                        "solid": "Solid",
+                        "gradient": "Gradient"
+                    },
+                    "gradientStart": "Start Color",
+                    "gradientEnd": "End Color",
+                    "gradientDirection": "Direction",
+                    "fontSize": "Font Size",
+                    "fontWeight": "Font Weight",
+                    "lineHeight": "Line Height",
+                    "letterSpacing": "Letter Spacing",
+                    "textTransform": "Text Transform",
+                    "alignment": {
+                        "label": "Alignment",
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "verticalAlignment": {
+                        "label": "Vertical Alignment",
+                        "helpText": "Determines the vertical position of the content within the block (e.g. when columns have different heights).",
+                        "top": "Top",
+                        "center": "Center",
+                        "bottom": "Bottom"
+                    },
+                    "badgeSpacing": "Spacing Badge → Headline",
+                    "headlineSpacing": "Spacing Headline → Subline",
+                    "animationEnabled": "Enable Animation",
+                    "animationType": "Animation Type",
+                    "animationDelay": "Delay",
+                    "anchorId": "Anchor ID",
+                    "anchorIdPlaceholder": "e.g. services",
+                    "anchorIdHelpText": "HTML ID for anchor navigation. Reachable via #services in links."
+                }
+            }
+        },
+        "blocks": {
+            "bowHeroSlider": {
+                "label": "BOW Hero Slider"
+            },
+            "bowProfile": {
+                "label": "BOW Profile",
+                "config": {
+                    "imageFocusPointLabel": "Image Focus Point",
+                    "imageFocusPointHelpText": "Determines the visible area when the image is cropped. 'Top' shows heads in portrait photos.",
+                    "imageFocusPoint": {
+                        "top": "Top (heads visible)",
+                        "center": "Center",
+                        "bottom": "Bottom",
+                        "left": "Left",
+                        "right": "Right",
+                        "topLeft": "Top Left",
+                        "topRight": "Top Right",
+                        "bottomLeft": "Bottom Left",
+                        "bottomRight": "Bottom Right"
+                    }
+                }
+            },
+            "image": {
+                "bowLogoSlider": {
+                    "label": "BOW Logo Slider"
+                }
+            },
+            "text": {
+                "bowSeoText": {
+                    "label": "BOW SEO Text"
+                },
+                "bowServiceCard": {
+                    "label": "BOW Service Card"
+                },
+                "bowServiceCardsGrid": {
+                    "label": "BOW Service Cards (4-Column Grid)"
+                },
+                "bowHeadline": {
+                    "label": "BOW Headline"
+                },
+                "bowFaq": {
+                    "label": "BOW FAQ Accordion"
+                },
+                "bowProfile": {
+                    "label": "BOW Profile"
+                },
+                "bowHeroSlider": {
+                    "label": "BOW Hero Slider"
+                }
+            },
+            "textImage": {
+                "bowStageSlider": {
+                    "label": "BOW Stage Slider"
+                },
+                "bowStageSliderFourBox": {
+                    "label": "BOW Stage Slider Four Box"
+                }
+            }
+        }
+    }
+}

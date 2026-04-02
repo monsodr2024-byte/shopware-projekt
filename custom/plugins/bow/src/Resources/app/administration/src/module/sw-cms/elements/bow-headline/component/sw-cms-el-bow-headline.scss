@@ -1,0 +1,65 @@
+.sw-cms-el-bow-headline {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    min-height: 80px;
+
+    .bow-headline-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 16px;
+        margin-bottom: 12px;
+        width: fit-content;
+
+        .sw-icon {
+            flex-shrink: 0;
+        }
+    }
+
+    .bow-headline-title {
+        margin: 0;
+        padding: 0;
+        word-wrap: break-word;
+    }
+
+    .bow-headline-subline {
+        margin: 12px 0 0 0;
+        padding: 0;
+        word-wrap: break-word;
+    }
+
+    .bow-headline-divider {
+        flex-shrink: 0;
+        margin: 16px 0;
+    }
+
+    // Tag-spezifische Standard-Größen für Preview
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+    }
+
+    h4 {
+        font-size: 1.5rem;
+    }
+
+    h5 {
+        font-size: 1.25rem;
+    }
+
+    h6 {
+        font-size: 1rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}

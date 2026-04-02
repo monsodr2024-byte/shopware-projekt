@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_head_stylesheet %}
+    {{ parent() }}
+    
+    {# BOW CMS Elements - Service Card Styles #}
+    <link rel="stylesheet" href="{{ asset('bundles/bowcmselements/storefront/css/bow-service-card.css', 'asset') }}">
+{% endblock %}
+

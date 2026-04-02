@@ -1,0 +1,7 @@
+{% block block_bow_service_card %}
+<div class="cms-block-bow-service-card">
+    {% block block_bow_service_card_slot_card %}
+        {% sw_include "@Storefront/storefront/element/cms-element-" ~ element.type ~ ".html.twig" with { element: element } %}
+    {% endblock %}
+</div>
+{% endblock %}

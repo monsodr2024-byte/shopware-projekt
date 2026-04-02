@@ -1,0 +1,52 @@
+.sw-cms-el-preview-bow-profile {
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+
+    .bow-profile-preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .bow-profile-preview__avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9ca3af;
+
+        .sw-icon {
+            width: 32px;
+            height: 32px;
+        }
+    }
+
+    .bow-profile-preview__content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .bow-profile-preview__name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    .bow-profile-preview__role {
+        font-size: 12px;
+        font-weight: 500;
+        color: #0a74da;
+    }
+
+    .bow-profile-preview__bio {
+        font-size: 11px;
+        color: #6b7280;
+    }
+}

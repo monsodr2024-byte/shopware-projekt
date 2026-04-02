@@ -1,0 +1,8 @@
+{
+  "main.js": {
+    "file": "assets/sod-theme-BP2-W7_r.js",
+    "name": "sod-theme",
+    "src": "main.js",
+    "isEntry": true
+  }
+}

@@ -1,0 +1,51 @@
+{% block sw_cms_element_bow_linked_title_slider %}
+    <div class="sw-cms-el-bow-linked-title-slider">
+        {% block sw_cms_element_bow_linked_title_slider_img %}
+            <div class="el-bow-linked-title-slider__image-box">
+                <a :href="url">
+                    <img class="el-bow-linked-title-slider__image" :src="imgSrc">
+                </a>
+            </div>
+        {% endblock %}
+
+        <div class="el-bow-linked-title-slider__title-container" v-html="content" />
+
+        <template v-if="element.data !== null">
+            {% block sw_cms_element_bow_linked_title_slider_nav %}
+                <div class="el-bow-linked-title-slider__navigation">
+                    {% block sw_cms_element_bow_linked_title_slider_nav_arrows %}
+                        <div class="el-bow-linked-title-slider__navigation-arrows">
+                            <sw-icon @click="setSliderArrowItem(-1)"
+                                     class="el-bow-linked-title-slider__navigation-button"
+                                     name="default-arrow-head-left"
+                                     size="16">
+                            </sw-icon>
+                            <sw-icon @click="setSliderArrowItem()"
+                                     class="el-bow-linked-title-slider__navigation-button"
+                                     name="default-arrow-head-right"
+                                     size="16">
+                            </sw-icon>
+                        </div>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </template>
+
+        <template v-else>
+            {% block sw_cms_element_bow_linked_title_slider_nav_default %}
+                <div class="el-bow-linked-title-slider__navigation">
+                    <div class="el-bow-linked-title-slider__navigation-arrows">
+                        <sw-icon class="el-bow-linked-title-slider__navigation-button"
+                                 name="default-arrow-head-left"
+                                 size="16">
+                        </sw-icon>
+                        <sw-icon class="el-bow-linked-title-slider__navigation-button"
+                                 name="default-arrow-head-right"
+                                 size="16">
+                        </sw-icon>
+                    </div>
+                </div>
+            {% endblock %}
+        </template>
+    </div>
+{% endblock %}

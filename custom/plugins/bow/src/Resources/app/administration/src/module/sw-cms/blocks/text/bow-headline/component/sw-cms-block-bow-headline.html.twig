@@ -1,0 +1,11 @@
+{% block sw_cms_block_bow_headline %}
+    <div class="sw-cms-block-bow-headline">
+        <slot name="headline">
+            {% block sw_cms_block_bow_headline_slot_headline %}
+                <div class="sw-cms-block-bow-headline__slot">
+                    Headline
+                </div>
+            {% endblock %}
+        </slot>
+    </div>
+{% endblock %}

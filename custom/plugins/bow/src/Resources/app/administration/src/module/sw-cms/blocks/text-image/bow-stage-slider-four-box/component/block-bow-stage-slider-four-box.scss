@@ -1,0 +1,10 @@
+.sw-cms-block-bow-stage-slider-four-box {
+  .boxes {
+    display: flex;
+    justify-content: space-between;
+
+    .sw-cms-slot {
+      max-width: calc(33.3333% - 8px);
+    }
+  }
+}
